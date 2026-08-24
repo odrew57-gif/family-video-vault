@@ -101,10 +101,7 @@ const DOM = {
   resetFiltersBtn: document.getElementById("reset-filters-btn"),
   activeFiltersSummary: document.getElementById("active-filters-summary"),
   
-  // Timeline View
-  timelineContainer: document.getElementById("timeline-container"),
-  timelineFilters: document.getElementById("timeline-filters"),
-  
+
   // Modal Player Dialog
   videoModal: document.getElementById("video-modal"),
   modalCloseBtn: document.getElementById("modal-close"),
@@ -248,15 +245,6 @@ function initEventListeners() {
   // Reset Filters Button
   DOM.resetFiltersBtn.addEventListener("click", resetAllFilters);
 
-  // Timeline Filters
-  DOM.timelineFilters.addEventListener("click", (e) => {
-    if (e.target.classList.contains("filter-btn")) {
-      DOM.timelineFilters.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-      e.target.classList.add("active");
-      renderTimeline(e.target.dataset.filter);
-    }
-  });
-
   // Dialog Close Handlers
   DOM.modalCloseBtn.addEventListener("click", closeVideoModal);
   
@@ -313,12 +301,6 @@ function switchTab(tabId) {
   // Custom setup tasks when changing tabs
   if (tabId === "archive") {
     renderVideoGrid();
-  } else if (tabId === "timeline") {
-    // Reset timeline child filters to all or keep sync
-    renderTimeline(state.filters.child);
-    DOM.timelineFilters.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.filter === state.filters.child);
-    });
   }
 
   // Update URL Hash to keep history state in sync
@@ -328,7 +310,7 @@ function switchTab(tabId) {
 // Handle browser history back/forward buttons
 window.addEventListener("hashchange", () => {
   const hash = window.location.hash.replace("#", "");
-  if (hash && ["dashboard", "archive", "timeline"].includes(hash)) {
+  if (hash && ["dashboard", "archive"].includes(hash)) {
     switchTab(hash);
   }
 });
@@ -494,54 +476,6 @@ function renderVideoGrid() {
   });
 }
 
-// Render Timeline View Section (Always sorted chronologically by year/age)
-function renderTimeline(childFilter = "all") {
-  let list = [...movieData];
-  
-  if (childFilter !== "all") {
-    list = list.filter(m => m.childKey === childFilter);
-  }
-
-  // Sort by year, then by age, then child
-  list.sort((a, b) => {
-    if (a.year !== b.year) return a.year - b.year;
-    return a.age - b.age;
-  });
-
-  DOM.timelineContainer.innerHTML = "";
-
-  if (list.length === 0) {
-    DOM.timelineContainer.innerHTML = `<div class="empty-state">No timeline events found</div>`;
-    return;
-  }
-
-  list.forEach(movie => {
-    const child = childrenConfig[movie.childKey];
-    const html = `
-      <div class="timeline-item" style="--accent-primary: var(--theme-${movie.childKey}-primary); --accent-secondary: var(--theme-${movie.childKey}-secondary);">
-        <div class="timeline-marker"></div>
-        <div class="timeline-card" data-id="${movie.id}">
-          <div class="timeline-date">
-            <span>${movie.year}</span>
-            <span class="timeline-child-tag" style="background-color: var(--theme-${movie.childKey}-primary);">${movie.childName}</span>
-          </div>
-          <h4>${movie.title} (Age ${movie.age})</h4>
-          <p>${movie.description}</p>
-        </div>
-      </div>
-    `;
-    DOM.timelineContainer.insertAdjacentHTML("beforeend", html);
-  });
-
-  // Attach click handlers to timeline cards
-  DOM.timelineContainer.querySelectorAll(".timeline-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const movieId = card.dataset.id;
-      const movie = movieData.find(m => m.id === movieId);
-      if (movie) openVideoModal(movie);
-    });
-  });
-}
 
 // ==========================================================================
 // Modal Dialog Controls & Custom HTML5 Video Player
@@ -686,7 +620,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 3. Select Initial Tab based on URL Hash
   const hash = window.location.hash.replace("#", "");
-  if (hash && ["dashboard", "archive", "timeline"].includes(hash)) {
+  if (hash && ["dashboard", "archive"].includes(hash)) {
     switchTab(hash);
   } else {
     switchTab("dashboard");
