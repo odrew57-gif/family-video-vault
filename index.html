@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Olson Family Memory Cabin</title>
-  <meta name="description" content="A cozy digital cabin hosting Drew, Bryan, Reid, and Elsie's childhood birthday movies (Ages 1 to 12).">
-  
+  <meta name="description"
+    content="A cozy digital cabin hosting Drew, Bryan, Reid, and Elsie's childhood birthday movies (Ages 1 to 12).">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet">
+
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 
@@ -28,6 +32,7 @@
     }
   </script>
 </head>
+
 <body>
   <!-- Header Bar -->
   <header class="cabin-header">
@@ -39,7 +44,7 @@
           <p class="tagline">Our Family Video Journal & Scrapbook</p>
         </div>
       </div>
-      
+
       <!-- Theme Switch & Navigation Tabs -->
       <div class="header-controls">
         <nav class="cabin-tabs" aria-label="Main Navigation">
@@ -51,7 +56,7 @@
           </button>
 
         </nav>
-        
+
         <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark mode">
           <span class="toggle-icon">💡</span>
         </button>
@@ -61,14 +66,15 @@
 
   <!-- Main Content Container -->
   <main class="cabin-main">
-    
+
     <!-- 1. DASHBOARD VIEW -->
     <section id="view-dashboard" class="tab-view active">
       <div class="dashboard-hero">
         <div class="hero-content">
           <h2>Welcome to the Memory Cabin</h2>
           <p>
-            Pull up a chair, pour a cup of hot coffee, and travel back in time. Here you'll find the birthday movies documenting <strong>Drew, Bryan, Reid, and Elsie</strong> growing up from their 1st birthday through age 12.
+            Pull up a chair, pour a cup of hot coffee, and travel back in time. Here you'll find the birthday movies
+            documenting <strong>Bryan, Drew, Reid, Elsie, Alex and Nate</strong> growing up through the years.
           </p>
           <div class="campfire-container">
             <div class="fireplace-logs">🪵🪵</div>
@@ -78,16 +84,15 @@
       </div>
 
       <!-- Child Quick Select Profiles -->
-      <h3 class="section-title">Select a Family Member</h3>
+      <h3 class="section-title">View Movies by Person</h3>
       <div class="children-profile-grid">
         <div class="profile-card" data-child="drew" style="--profile-accent: var(--theme-drew-primary);">
           <div class="avatar-frame">
             <div class="avatar-icon">🌲</div>
           </div>
           <h4>Drew</h4>
-          <p class="accent-text">Balsam Fir Green</p>
-          <p class="video-count">12 Birthday Movies</p>
-          <button class="explore-btn">Browse Memories</button>
+          <p class="accent-text">The Fishing Master</p>
+          <button class="explore-btn">See Drew's Movies</button>
         </div>
 
         <div class="profile-card" data-child="bryan" style="--profile-accent: var(--theme-bryan-primary);">
@@ -95,9 +100,8 @@
             <div class="avatar-icon">🍁</div>
           </div>
           <h4>Bryan</h4>
-          <p class="accent-text">Autumn Maple Amber</p>
-          <p class="video-count">12 Birthday Movies</p>
-          <button class="explore-btn">Browse Memories</button>
+          <p class="accent-text">The Gaming Wizard</p>
+          <button class="explore-btn">See Bryan's Movies</button>
         </div>
 
         <div class="profile-card" data-child="reid" style="--profile-accent: var(--theme-reid-primary);">
@@ -105,9 +109,8 @@
             <div class="avatar-icon">⛵</div>
           </div>
           <h4>Reid</h4>
-          <p class="accent-text">Superior Blue</p>
-          <p class="video-count">12 Birthday Movies</p>
-          <button class="explore-btn">Browse Memories</button>
+          <p class="accent-text">The Outdoorsman</p>
+          <button class="explore-btn">See Reid's Movies</button>
         </div>
 
         <div class="profile-card" data-child="elsie" style="--profile-accent: var(--theme-elsie-primary);">
@@ -115,19 +118,20 @@
             <div class="avatar-icon">🍓</div>
           </div>
           <h4>Elsie</h4>
-          <p class="accent-text">Wild Cranberry Red</p>
-          <p class="video-count">12 Birthday Movies</p>
-          <button class="explore-btn">Browse Memories</button>
+          <p class="accent-text">The Boss</p>
+          <button class="explore-btn">See Elsie's Movies</button>
         </div>
       </div>
-      
+
       <!-- Cozy Cabin Info Section -->
       <div class="cabin-info-box">
         <div class="info-icon font-decorative">🛶</div>
         <div class="info-body">
-          <h4>Adding Videos and Pushing to GitHub</h4>
+          <h4>How Movies Get Added To This Site</h4>
           <p>
-            Currently, this site uses high-quality sample video clips as placeholders. When you are ready to upload your own family movies, host them on your Google Drive, copy the share link, and add them to <code>app.js</code>. For step-by-step instructions, see the <a href="README.md" target="_blank">README file</a>.
+            Drew is copying movie files from the original DVD's, and storing them in a drive that can be shared on this
+            site. If you have a movie you want uploaded here, let Drew know! For step-by-step instructions, see the <a
+              href="README.md" target="_blank">README file</a>.
           </p>
         </div>
       </div>
@@ -135,12 +139,13 @@
 
     <!-- 2. ARCHIVE VIEW -->
     <section id="view-archive" class="tab-view">
-      
+
       <!-- Filter Toolbar -->
       <div class="filter-toolbar">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="search-input" placeholder="Search by year, milestone, description..." aria-label="Search movies">
+          <input type="text" id="search-input" placeholder="Search by year, milestone, description..."
+            aria-label="Search movies">
           <button id="clear-search" class="clear-btn" aria-label="Clear search" hidden>×</button>
         </div>
 
@@ -168,7 +173,7 @@
             </div>
           </div>
         </div>
-        
+
         <!-- Active Filter Badge Row -->
         <div class="active-filters-summary" id="active-filters-summary">
           Showing all 48 movies
@@ -179,7 +184,7 @@
       <div class="video-grid" id="video-grid">
         <!-- Cards dynamically generated in app.js -->
       </div>
-      
+
       <!-- Empty State -->
       <div class="empty-state" id="empty-state" hidden>
         <span class="empty-icon">🦌</span>
@@ -198,7 +203,7 @@
     <div class="modal-content">
       <!-- Modal Close Button -->
       <button class="modal-close-btn" id="modal-close" aria-label="Close details">×</button>
-      
+
       <!-- Video Container -->
       <div class="modal-video-wrapper">
         <video id="modal-video" controls playsinline preload="metadata">
@@ -210,7 +215,8 @@
           <div class="error-msg">
             <span class="error-icon">🎥</span>
             <h5>Google Drive Video Preview</h5>
-            <p id="video-error-text">This is a placeholder video. Set your own Google Drive link in app.js to stream the home video.</p>
+            <p id="video-error-text">This is a placeholder video. Set your own Google Drive link in app.js to stream the
+              home video.</p>
             <a href="#" id="video-direct-link" target="_blank" class="cabin-btn-outline">Open in Google Drive ↗</a>
           </div>
         </div>
@@ -223,25 +229,26 @@
           <span id="modal-age-badge" class="age-badge">Age 5</span>
           <span id="modal-year-badge" class="year-badge">Year 2016</span>
         </div>
-        
+
         <h3 id="modal-title">Birthday Movie</h3>
         <p id="modal-description" class="modal-desc">Happy memories go here.</p>
-        
+
         <hr class="modal-divider">
-        
+
         <!-- Interactive Comments & Journal Section (Saved in localStorage) -->
         <div class="modal-comments-section">
           <h4>🌲 Family Guestbook & Comments</h4>
           <p class="comments-intro">Leave a memory or comment! Your notes are saved locally to this device.</p>
-          
+
           <div class="comments-list" id="modal-comments-list">
             <!-- Comments will be rendered here dynamically -->
           </div>
-          
+
           <form id="comment-form" class="comment-input-form">
             <input type="text" id="comment-author" placeholder="Your Name" required aria-label="Your Name">
             <div class="comment-text-row">
-              <input type="text" id="comment-text" placeholder="Write a memory..." required aria-label="Comment content">
+              <input type="text" id="comment-text" placeholder="Write a memory..." required
+                aria-label="Comment content">
               <button type="submit" class="comment-submit-btn">Post</button>
             </div>
           </form>
@@ -255,7 +262,7 @@
     <div class="footer-content">
       <p>© 2026 The Olson Family Archives. Made with 🌲 in Minnesota.</p>
       <p class="footer-links">
-        <a href="#view-dashboard" data-link="dashboard">Cabin Board</a> • 
+        <a href="#view-dashboard" data-link="dashboard">Cabin Board</a> •
         <a href="#view-archive" data-link="archive">Video Archive</a>
       </p>
     </div>
@@ -264,4 +271,5 @@
   <!-- Main JavaScript File -->
   <script src="app.js"></script>
 </body>
+
 </html>
