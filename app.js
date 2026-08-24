@@ -7,7 +7,9 @@ const childrenConfig = {
   drew: { name: "Drew", icon: "🌲", themeClass: "drew-bg", textClass: "drew-text", color: "#2e6244" },
   bryan: { name: "Bryan", icon: "🍁", themeClass: "bryan-bg", textClass: "bryan-text", color: "#c2591f" },
   reid: { name: "Reid", icon: "⛵", themeClass: "reid-bg", textClass: "reid-text", color: "#1f648d" },
-  elsie: { name: "Elsie", icon: "🍓", themeClass: "elsie-bg", textClass: "elsie-text", color: "#a82043" }
+  elsie: { name: "Elsie", icon: "🍓", themeClass: "elsie-bg", textClass: "elsie-text", color: "#a82043" },
+  alex: { name: "Alex", icon: "🐿️", themeClass: "alex-bg", textClass: "alex-text", color: "#d48806" },
+  nate: { name: "Nate", icon: "🥾", themeClass: "nate-bg", textClass: "nate-text", color: "#0e7490" }
 };
 
 // 2. Birthday Movies Dataset (4 children * 12 years = 48 items)
@@ -36,30 +38,49 @@ const milestones = {
   12: "Tubing on the lake, showing off backyard soccer tricks, and celebrating at the cabin camp table."
 };
 
-const movieData = [];
-const startYears = { drew: 2011, bryan: 2013, reid: 2015, elsie: 2016 };
+// Master list of family movie raw entries.
+// To add your own videos, simply add objects to the rawMovieEntries array below.
+// Example:
+// { childKey: "drew", age: 5, year: 2016, videoUrl: "https://drive.google.com/file/d/1A2B3C.../view", title: "Drew's 5th Birthday Hike", description: "Drew leads the hike up the trail." }
+const rawMovieEntries = [
+  // Custom uploaded/linked videos can be added here
+];
 
-// Dynamically compile the 48 video items
-Object.keys(childrenConfig).forEach((childKey) => {
-  const child = childrenConfig[childKey];
-  for (let age = 1; age <= 12; age++) {
-    const year = startYears[childKey] + (age - 1);
-    const videoIndex = (childKey.charCodeAt(0) + age) % sampleVideos.length;
-    
-    movieData.push({
-      id: `${childKey}-age-${age}`,
-      title: `${child.name}'s ${age}${getOrdinalSuffix(age)} Birthday`,
-      childKey: childKey,
-      childName: child.name,
-      age: age,
-      year: year,
-      videoUrl: sampleVideos[videoIndex], // Google drive link placeholder, will parse correctly
-      description: `A snapshot of ${child.name} celebrating their ${age}${getOrdinalSuffix(age)} birthday in Minnesota. ${milestones[age]} This birthday movie captures the laughter, the gifts, and the cozy memories.`,
-      duration: `${1 + (videoIndex % 3)}:${15 + (age * 3)}`,
-      thumbnailEmoji: child.icon
-    });
-  }
-});
+// If no custom entries are defined, auto-populate with the 12 mock birthday movies for all 6 kids.
+if (rawMovieEntries.length === 0) {
+  const startYears = { drew: 2011, bryan: 2013, reid: 2015, elsie: 2016, alex: 2018, nate: 2020 };
+  Object.keys(childrenConfig).forEach((childKey) => {
+    for (let age = 1; age <= 12; age++) {
+      rawMovieEntries.push({
+        childKey: childKey,
+        age: age,
+        year: startYears[childKey] + (age - 1)
+      });
+    }
+  });
+}
+
+// Compile raw movie entries into full dataset, filling in cozy defaults for mock files
+const movieData = rawMovieEntries.map((entry, index) => {
+  const child = childrenConfig[entry.childKey];
+  if (!child) return null;
+  const age = entry.age;
+  const year = entry.year;
+  const videoIndex = index % sampleVideos.length;
+
+  return {
+    id: entry.id || `${entry.childKey}-age-${age}`,
+    title: entry.title || `${child.name}'s ${age}${getOrdinalSuffix(age)} Birthday`,
+    childKey: entry.childKey,
+    childName: child.name,
+    age: age,
+    year: year,
+    videoUrl: entry.videoUrl || sampleVideos[videoIndex],
+    description: entry.description || `A snapshot of ${child.name} celebrating their ${age}${getOrdinalSuffix(age)} birthday in Minnesota. ${milestones[age] || "Celebrating with family and friends at the cabin."} This birthday movie captures the laughter, the gifts, and the cozy memories.`,
+    duration: entry.duration || `${1 + (videoIndex % 3)}:${15 + (age * 3)}`,
+    thumbnailEmoji: child.icon
+  };
+}).filter(Boolean);
 
 // Helper for birthday numbers (1st, 2nd, 3rd...)
 function getOrdinalSuffix(i) {
@@ -75,8 +96,7 @@ const state = {
   currentTab: "dashboard",
   filters: {
     search: "",
-    child: "all",
-    ageGroup: "all"
+    child: "all"
   },
   activeVideo: null
 };
@@ -95,7 +115,6 @@ const DOM = {
   searchInput: document.getElementById("search-input"),
   clearSearchBtn: document.getElementById("clear-search"),
   childFilters: document.getElementById("child-filters"),
-  ageFilters: document.getElementById("age-filters"),
   videoGrid: document.getElementById("video-grid"),
   emptyState: document.getElementById("empty-state"),
   resetFiltersBtn: document.getElementById("reset-filters-btn"),
@@ -234,14 +253,6 @@ function initEventListeners() {
     }
   });
 
-  DOM.ageFilters.addEventListener("click", (e) => {
-    if (e.target.classList.contains("filter-btn")) {
-      DOM.ageFilters.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-      e.target.classList.add("active");
-      updateFilter("ageGroup", e.target.dataset.filter);
-    }
-  });
-
   // Reset Filters Button
   DOM.resetFiltersBtn.addEventListener("click", resetAllFilters);
 
@@ -332,7 +343,6 @@ function updateFilter(filterType, value) {
 function resetAllFilters() {
   state.filters.search = "";
   state.filters.child = "all";
-  state.filters.ageGroup = "all";
   DOM.body.removeAttribute("data-active-theme");
 
   DOM.searchInput.value = "";
@@ -340,9 +350,6 @@ function resetAllFilters() {
 
   // Reset active classes on filter rows
   DOM.childFilters.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.filter === "all");
-  });
-  DOM.ageFilters.querySelectorAll(".filter-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.filter === "all");
   });
 
@@ -368,14 +375,6 @@ function getFilteredData() {
     // 2. Child Person Filter
     if (state.filters.child !== "all" && movie.childKey !== state.filters.child) {
       return false;
-    }
-
-    // 3. Age Brackets Filter
-    if (state.filters.ageGroup !== "all") {
-      const age = movie.age;
-      if (state.filters.ageGroup === "toddler" && (age < 1 || age > 3)) return false;
-      if (state.filters.ageGroup === "childhood" && (age < 4 || age > 7)) return false;
-      if (state.filters.ageGroup === "preteen" && (age < 8 || age > 12)) return false;
     }
 
     return true;

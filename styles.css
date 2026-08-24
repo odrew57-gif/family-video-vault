@@ -35,6 +35,12 @@
   --theme-elsie-primary: #a82043; /* Wild Cranberry */
   --theme-elsie-secondary: #fdf0f3;
 
+  --theme-alex-primary: #d48806; /* Sunset Amber */
+  --theme-alex-secondary: #fefcf3;
+
+  --theme-nate-primary: #0e7490; /* Forest Teal */
+  --theme-nate-secondary: #f0f9fa;
+
   /* Active dynamic color - Defaults to Pine Green */
   --accent-primary: var(--color-pine);
   --accent-secondary: var(--color-pine-trans);
@@ -90,6 +96,12 @@
   --theme-elsie-primary: #ec527c;
   --theme-elsie-secondary: rgba(236, 82, 124, 0.1);
 
+  --theme-alex-primary: #ffc069;
+  --theme-alex-secondary: rgba(255, 192, 105, 0.1);
+
+  --theme-nate-primary: #22d3ee;
+  --theme-nate-secondary: rgba(34, 211, 238, 0.1);
+
   --accent-primary: var(--color-pine);
   --accent-secondary: var(--color-pine-trans);
 
@@ -117,6 +129,14 @@
 [data-active-theme="elsie"] {
   --accent-primary: var(--theme-elsie-primary);
   --accent-secondary: var(--theme-elsie-secondary);
+}
+[data-active-theme="alex"] {
+  --accent-primary: var(--theme-alex-primary);
+  --accent-secondary: var(--theme-alex-secondary);
+}
+[data-active-theme="nate"] {
+  --accent-primary: var(--theme-nate-primary);
+  --accent-secondary: var(--theme-nate-secondary);
 }
 
 /* Custom scrollbar fallbacks for WebKit browsers */
@@ -429,9 +449,15 @@ a:hover {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .children-profile-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .children-profile-grid {
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 
@@ -1187,8 +1213,12 @@ a:hover {
 .bryan-bg { background-color: var(--theme-bryan-primary) !important; }
 .reid-bg { background-color: var(--theme-reid-primary) !important; }
 .elsie-bg { background-color: var(--theme-elsie-primary) !important; }
+.alex-bg { background-color: var(--theme-alex-primary) !important; }
+.nate-bg { background-color: var(--theme-nate-primary) !important; }
 
 .drew-text { color: var(--theme-drew-primary) !important; }
 .bryan-text { color: var(--theme-bryan-primary) !important; }
 .reid-text { color: var(--theme-reid-primary) !important; }
 .elsie-text { color: var(--theme-elsie-primary) !important; }
+.alex-text { color: var(--theme-alex-primary) !important; }
+.nate-text { color: var(--theme-nate-primary) !important; }
