@@ -311,7 +311,7 @@ const state = {
   currentTab: "archive",
   filters: {
     search: "",
-    child: "all",
+    people: [], // empty array = All people; otherwise AND-matches all selected keys
     year: "all"
   },
   activeMovie: null
@@ -366,6 +366,11 @@ const DOM = {
   fullscreenCloseBtn: document.getElementById("fullscreen-close-btn"),
   fullscreenIframe: document.getElementById("fullscreen-iframe"),
   fullscreenVideo: document.getElementById("fullscreen-video"),
+
+  // Welcome Modal
+  welcomeModal: document.getElementById("welcome-modal"),
+  welcomeCloseX: document.getElementById("welcome-close-x"),
+  reopenWelcomeBtn: document.getElementById("reopen-welcome-btn"),
 
   // Footer Links
   footerLinks: document.querySelectorAll(".cabin-footer a")
@@ -452,13 +457,11 @@ function initEventListeners() {
     DOM.searchInput.focus();
   });
 
-  // Person Filter Pills
+  // Person Filter Pills (Multi-select toggle)
   DOM.childFilters.addEventListener("click", (e) => {
-    if (e.target.classList.contains("filter-btn")) {
-      const selected = e.target.dataset.filter;
-      syncPersonFilterButtons(selected);
-      updateFilter("child", selected);
-    }
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    togglePersonFilter(btn.dataset.filter);
   });
 
   // Year Filter Dropdown
@@ -468,6 +471,36 @@ function initEventListeners() {
 
   // Reset Filters Button
   DOM.resetFiltersBtn.addEventListener("click", resetAllFilters);
+
+  // Welcome Modal Controls
+  if (DOM.welcomeCloseX && DOM.welcomeModal) {
+    DOM.welcomeCloseX.addEventListener("click", () => {
+      DOM.welcomeModal.close();
+    });
+
+    // Progressive light-dismiss fallback for browsers without closedby="any" (e.g., Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const isOutside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      DOM.welcomeModal.addEventListener("pointerdown", (e) => {
+        pressedOutside = isOutside(e, DOM.welcomeModal);
+      });
+      DOM.welcomeModal.addEventListener("pointerup", (e) => {
+        if (pressedOutside && isOutside(e, DOM.welcomeModal)) {
+          DOM.welcomeModal.close();
+        }
+      });
+    }
+  }
+
+  if (DOM.reopenWelcomeBtn && DOM.welcomeModal) {
+    DOM.reopenWelcomeBtn.addEventListener("click", () => {
+      openWelcomeModal();
+    });
+  }
 
   // Product Page Navigation & Full-Screen Triggers
   DOM.backToShelfBtn.addEventListener("click", () => {
@@ -495,10 +528,20 @@ function initEventListeners() {
   DOM.commentForm.addEventListener("submit", handleCommentSubmit);
 }
 
-function syncPersonFilterButtons(activeKey) {
+function syncPersonFilterButtons() {
+  const selected = state.filters.people;
   DOM.childFilters.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.filter === activeKey);
+    const key = btn.dataset.filter;
+    const isActive = key === "all" ? selected.length === 0 : selected.includes(key);
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
   });
+}
+
+function openWelcomeModal() {
+  if (DOM.welcomeModal && !DOM.welcomeModal.open) {
+    DOM.welcomeModal.showModal();
+  }
 }
 
 // ==========================================================================
@@ -563,8 +606,8 @@ function switchTab(tabId, options = {}) {
     () => {
       setActiveView(tabId, tabId);
       if (tabId === "archive") {
-        if (state.filters.child !== "all") {
-          DOM.body.setAttribute("data-active-theme", state.filters.child);
+        if (state.filters.people.length === 1) {
+          DOM.body.setAttribute("data-active-theme", state.filters.people[0]);
         } else {
           DOM.body.removeAttribute("data-active-theme");
         }
@@ -619,15 +662,39 @@ function populatePersonFilters() {
   // Keep natural order defined in childrenConfig
   const orderedKeys = Object.keys(childrenConfig).filter((k) => presentKeys.includes(k));
 
-  DOM.childFilters.innerHTML = `<button class="filter-btn active" data-filter="all">All</button>`;
+  DOM.childFilters.innerHTML = `<button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>`;
   orderedKeys.forEach((key) => {
     const person = childrenConfig[key];
     const btn = document.createElement("button");
     btn.className = "filter-btn";
     btn.dataset.filter = key;
+    btn.setAttribute("aria-pressed", "false");
+    btn.style.setProperty("--pill-accent", `var(--theme-${key}-primary)`);
     btn.textContent = `${person.icon} ${person.name}`;
     DOM.childFilters.appendChild(btn);
   });
+}
+
+function togglePersonFilter(personKey) {
+  if (personKey === "all") {
+    state.filters.people = [];
+  } else {
+    const idx = state.filters.people.indexOf(personKey);
+    if (idx >= 0) {
+      state.filters.people.splice(idx, 1);
+    } else {
+      state.filters.people.push(personKey);
+    }
+  }
+
+  if (state.filters.people.length === 1) {
+    DOM.body.setAttribute("data-active-theme", state.filters.people[0]);
+  } else {
+    DOM.body.removeAttribute("data-active-theme");
+  }
+
+  syncPersonFilterButtons();
+  renderDvdShelf();
 }
 
 function populateYearFilter() {
@@ -643,28 +710,19 @@ function populateYearFilter() {
 
 function updateFilter(filterType, value) {
   state.filters[filterType] = value;
-
-  if (filterType === "child") {
-    if (value === "all") {
-      DOM.body.removeAttribute("data-active-theme");
-    } else {
-      DOM.body.setAttribute("data-active-theme", value);
-    }
-  }
-
   renderDvdShelf();
 }
 
 function resetAllFilters() {
   state.filters.search = "";
-  state.filters.child = "all";
+  state.filters.people = [];
   state.filters.year = "all";
   DOM.body.removeAttribute("data-active-theme");
 
   DOM.searchInput.value = "";
   DOM.clearSearchBtn.hidden = true;
   DOM.yearFilter.value = "all";
-  syncPersonFilterButtons("all");
+  syncPersonFilterButtons();
 
   renderDvdShelf();
 }
@@ -682,8 +740,9 @@ function getFilteredData() {
       }
     }
 
-    if (state.filters.child !== "all" && !movie.peopleKeys.includes(state.filters.child)) {
-      return false;
+    if (state.filters.people.length > 0) {
+      const hasAllSelected = state.filters.people.every((key) => movie.peopleKeys.includes(key));
+      if (!hasAllSelected) return false;
     }
 
     if (state.filters.year !== "all" && !movie.years.includes(parseInt(state.filters.year, 10))) {
@@ -809,10 +868,26 @@ function renderDvdShelf() {
   const pluralTotal = totalCount === 1 ? "DVD" : "DVDs";
   const pluralFiltered = filtered.length === 1 ? "DVD" : "DVDs";
 
-  if (filtered.length === totalCount) {
+  const isFiltered = state.filters.search || state.filters.people.length > 0 || state.filters.year !== "all";
+  if (!isFiltered && filtered.length === totalCount) {
     DOM.activeFiltersSummary.textContent = `Showing all ${totalCount} ${pluralTotal} on the cabin shelf`;
   } else {
-    DOM.activeFiltersSummary.textContent = `Showing ${filtered.length} ${pluralFiltered} of ${totalCount} matching your filters`;
+    const parts = [];
+    if (state.filters.people.length > 0) {
+      const names = state.filters.people.map((k) => childrenConfig[k].name);
+      const joined = names.length > 1
+        ? `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`
+        : names[0];
+      parts.push(`featuring ${joined}`);
+    }
+    if (state.filters.year !== "all") {
+      parts.push(`from ${state.filters.year}`);
+    }
+    if (state.filters.search) {
+      parts.push(`matching "${state.filters.search}"`);
+    }
+    const detail = parts.length > 0 ? ` (${parts.join(", ")})` : "";
+    DOM.activeFiltersSummary.textContent = `Showing ${filtered.length} ${pluralFiltered} of ${totalCount}${detail}`;
   }
 
   if (filtered.length === 0) {
@@ -1051,4 +1126,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderDvdShelf();
   handleRouteFromHash();
+
+  // Show the "How This Works" welcome modal on each load of the main DVD Shelf page
+  const rawHash = window.location.hash.replace(/^#/, "");
+  if (!rawHash.startsWith("movie/")) {
+    requestAnimationFrame(() => openWelcomeModal());
+  }
 });

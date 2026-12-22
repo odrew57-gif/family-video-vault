@@ -16,7 +16,7 @@
     rel="stylesheet">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 
   <!-- Theme prevention of FOUC -->
   <meta name="color-scheme" content="light dark">
@@ -94,11 +94,11 @@
         </div>
 
         <div class="filters-row">
-          <!-- Person Filter (Dynamically populated in app.js) -->
+          <!-- Person Filter (Dynamically populated in app.js — supports multi-select) -->
           <div class="filter-group">
-            <label class="filter-label">Person:</label>
+            <label class="filter-label">Person <span class="filter-label-hint">(select one or more)</span>:</label>
             <div class="filter-buttons" id="child-filters">
-              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
             </div>
           </div>
 
@@ -209,6 +209,34 @@
 
   </main>
 
+  <!-- Welcome / "How This Works" Modal Dialog (Shown on main page load) -->
+  <dialog id="welcome-modal" class="welcome-modal" aria-labelledby="welcome-modal-title" closedby="any">
+    <div class="welcome-modal-card">
+      <div class="welcome-modal-accent" aria-hidden="true"></div>
+      <button type="button" id="welcome-close-x" class="welcome-close-x" aria-label="Close welcome message">×</button>
+      <div class="welcome-modal-body">
+        <div class="welcome-emblem" aria-hidden="true">🎄 📀 🌲</div>
+        <h1 id="welcome-modal-title" class="welcome-modal-title">How This Works</h1>
+        <div class="welcome-modal-copy">
+          <p>
+            First of all, none of this would exist without the love, time, and effort Grandma Carolyn put into it. We love you, and we're so grateful you made all these movies.
+          </p>
+          <p>
+            I built this as a resource for everyone in the family to be able to experience the family movies at any time, whether you have a DVD player or not. Each of these movies have been organized by person and year, and you can filter to whatever you want to see. If you have a copy of a movie that's not on this list yet, give me the DVD, and I'll get it uploaded for you!
+          </p>
+          <p class="welcome-signoff">
+            I love you all, Merry Christmas. &mdash;Drew
+          </p>
+        </div>
+        <form method="dialog" class="welcome-modal-actions">
+          <button type="submit" value="explore" class="cabin-btn-primary welcome-explore-btn" autofocus>
+            Explore the DVD Shelf 📀
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Full-Screen Cinema Video Player Modal Dialog -->
   <dialog id="fullscreen-player-modal" class="fullscreen-player-dialog" aria-labelledby="fullscreen-player-title">
     <div class="fullscreen-player-shell">
@@ -237,13 +265,14 @@
     <div class="footer-content">
       <p>© 2026 The Olson Family Archives. Made with 🌲 in Minnesota.</p>
       <p class="footer-links">
-        <a href="#archive" data-link="archive">📀 Back to Top of DVD Shelf</a>
+        <a href="#archive" data-link="archive">📀 Back to Top of DVD Shelf</a> •
+        <button type="button" id="reopen-welcome-btn" class="footer-link-btn">ℹ️ How This Works</button>
       </p>
     </div>
   </footer>
 
   <!-- Main JavaScript File -->
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 
 </html>
