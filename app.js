@@ -223,6 +223,16 @@ function parseVideoUrl(url) {
   };
 }
 
+// Converts a Google Drive image share link into a direct embeddable image URL
+function parseThumbnailUrl(url, fallbackUrl = "") {
+  if (!url) return fallbackUrl;
+  const parsed = parseVideoUrl(url);
+  if (parsed.isGoogleDrive && parsed.autoThumbnailUrl) {
+    return parsed.autoThumbnailUrl;
+  }
+  return url;
+}
+
 // Helpers to normalize single, comma-separated, or array people/years
 function normalizePeopleList(raw) {
   const list = Array.isArray(raw)
@@ -288,7 +298,7 @@ const movieData = rawMovieEntries.map((entry, index) => {
     yearLabel,
     description: entry.description || "A treasured Olson family home video preserved from DVD.",
     videoUrl: entry.videoUrl || "",
-    thumbnailUrl: entry.thumbnailUrl || parsed.autoThumbnailUrl || "",
+    thumbnailUrl: parseThumbnailUrl(entry.thumbnailUrl, parsed.autoThumbnailUrl || ""),
     thumbnailEmoji: primaryPerson.icon,
     parsedMedia: parsed
   };
