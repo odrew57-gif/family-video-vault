@@ -1,185 +1,390 @@
 // ==========================================================================
-// Family Video Vault - Core Application JavaScript
+// The Olson Memory Cabin - Core Application JavaScript
 // ==========================================================================
 
-// 1. Children Configuration
+// 1. Family Member Themes & Configuration
 const childrenConfig = {
-  drew: { name: "Drew", icon: "🌲", themeClass: "drew-bg", textClass: "drew-text", color: "#2e6244" },
-  bryan: { name: "Bryan", icon: "🍁", themeClass: "bryan-bg", textClass: "bryan-text", color: "#c2591f" },
-  reid: { name: "Reid", icon: "⛵", themeClass: "reid-bg", textClass: "reid-text", color: "#1f648d" },
-  elsie: { name: "Elsie", icon: "🍓", themeClass: "elsie-bg", textClass: "elsie-text", color: "#a82043" },
-  alex: { name: "Alex", icon: "🐿️", themeClass: "alex-bg", textClass: "alex-text", color: "#d48806" },
-  nate: { name: "Nate", icon: "🥾", themeClass: "nate-bg", textClass: "nate-text", color: "#0e7490" }
+  drew:   { name: "Drew",   icon: "🌲", themeClass: "drew-bg",   textClass: "drew-text",   color: "#2e6244" },
+  bryan:  { name: "Bryan",  icon: "🍁", themeClass: "bryan-bg",  textClass: "bryan-text",  color: "#c2591f" },
+  reid:   { name: "Reid",   icon: "⛵", themeClass: "reid-bg",   textClass: "reid-text",   color: "#1f648d" },
+  elsie:  { name: "Elsie",  icon: "🍓", themeClass: "elsie-bg",  textClass: "elsie-text",  color: "#a82043" },
+  alex:   { name: "Alex",   icon: "🐿️", themeClass: "alex-bg",   textClass: "alex-text",   color: "#d48806" },
+  nate:   { name: "Nate",   icon: "🥾", themeClass: "nate-bg",   textClass: "nate-text",   color: "#0e7490" },
+  lovey:  { name: "Lovey",  icon: "🌸", themeClass: "lovey-bg",  textClass: "lovey-text",  color: "#8b3a62" },
+  wally:  { name: "Wally",  icon: "🎣", themeClass: "wally-bg",  textClass: "wally-text",  color: "#7c5c36" },
+  family: { name: "Family", icon: "🏡", themeClass: "family-bg", textClass: "family-text", color: "#6b4226" }
 };
 
-// 2. Birthday Movies Dataset (4 children * 12 years = 48 items)
-// We use public sample mp4s for instant demonstration, alternating them.
-const sampleVideos = [
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
-];
-
-// Helper to generate memory descriptions
-const milestones = {
-  1: "Taking first steps, playing with the smash cake, and surrounded by balloons in the living room.",
-  2: "Running around the backyard, playing in the sandbox, and fascinated by the birthday candles.",
-  3: "Splashing at the lake, riding a new tricycle, and singing along with family.",
-  4: "Sledding in the snow, blowing bubbles, and showing off a favorite new toy train.",
-  5: "First day of kindergarten prep, building a giant cabin out of blocks, and jumping on the trampoline.",
-  6: "Riding a two-wheel bicycle with training wheels, eating birthday cupcakes, and playing with friends.",
-  7: "Building a tree fort, catching a first sunfish at the lake, and blowing out seven candles.",
-  8: "Cozy campfire story session, sleeping in a tent in the yard, and opening presents in flannel shirts.",
-  9: "Learning to paddle the canoe, playing backyard kickball, and laughing at birthday jokes.",
-  10: "Celebrating double digits with a giant water balloon fight, outdoor laser tag, and pizza on the deck.",
-  11: "Exploring hiking trails, fishing with family, and a custom chocolate birthday cake.",
-  12: "Tubing on the lake, showing off backyard soccer tricks, and celebrating at the cabin camp table."
-};
-
-// Master list of family movie raw entries.
-// To add your own videos, simply add objects to the rawMovieEntries array below.
-// Example:
-// { childKey: "drew", age: 5, year: 2016, videoUrl: "https://drive.google.com/file/d/1A2B3C.../view", title: "Drew's 5th Birthday Hike", description: "Drew leads the hike up the trail." }
+// ==========================================================================
+// 2. Real Home Movies Catalog
+// ==========================================================================
+// Add each completed, ripped DVD video below.
+// Fields:
+//   id           : Unique URL slug (e.g., "drews-first-movie") -> #movie/drews-first-movie
+//   title        : Movie title shown on the DVD case and its Product Page
+//   people       : Single person or array/comma-separated list (e.g., ["drew", "bryan"])
+//   years        : Single year or array/comma-separated list (e.g., [2002, 2003]); leave [] if undated
+//   description  : Story or memories shown on the Movie Product Page
+//   videoUrl     : Google Drive share link ("Anyone with the link" -> Viewer)
+//   thumbnailUrl : Optional custom image URL/path; leave "" to auto-load Google Drive's mid-video frame
 const rawMovieEntries = [
-  // Custom uploaded/linked videos can be added here
+  {
+    id: "drews-first-movie",
+    title: "Drew's First Movie",
+    people: ["drew"],
+    years: [1999, 2000],
+    description: "Drew's First Birthday, filled with exciting firsts, silly faces, and one happy baby.",
+    videoUrl: "https://drive.google.com/file/d/1c0fLYxoPmJQqN1AJ4Rsq4y8MKfvY_26m/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "drews-third-movie",
+    title: "Drew's Third Movie",
+    people: ["drew", "bryan"],
+    years: [2002, 2003],
+    description: "A Stray Cat's Strut, he's a lady's cat! Fun moments, scary snakes, and family pictures worth remembering.",
+    videoUrl: "https://drive.google.com/file/d/1okWKl2gyY4vez-Bi2DMDLabqYx7HBRSJ/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "drews-fourth-movie",
+    title: "Drew's Fourth Movie",
+    people: ["drew", "bryan"],
+    years: [2003, 2004],
+    description: "Tractors, Race Cars, and a true Scooby-Doo professional.",
+    videoUrl: "https://drive.google.com/file/d/1f8M_gU1WwlVT9MhrRfjVGiGVZjww73Hr/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "drews-sixth-movie",
+    title: "Drew's Sixth Movie",
+    people: ["drew", "reid", "bryan"],
+    years: [2005, 2006],
+    description: "Your world changes when you're given the coolest younger brother who's ever lived. It makes you feel like a real superhero.",
+    videoUrl: "https://drive.google.com/file/d/1h2CfiVmGguj3q-gBSy8u8pBYlr1VoAhT/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "drews-seventh-movie",
+    title: "Drew's Seventh Movie",
+    people: ["drew", "reid", "bryan"],
+    years: [2006, 2007],
+    description: "Water gun wars, great books, a whole new level of brothers' fun, and public school embarrassment at its finest.",
+    videoUrl: "https://drive.google.com/file/d/1qi4CeO9Ug_c4m35XQiQUKMVukttX17Ne/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "drews-seventh-birthday-movie",
+    title: "Drew's Seventh Birthday Movie",
+    people: ["drew", "reid", "elsie"],
+    years: [2006, 2007],
+    description: "The guitar shredder saga begins.. With a Tae Kwon Do twist! And one special surprise... Elsie!",
+    videoUrl: "https://drive.google.com/file/d/1XzGv-BeVMDfuVoGZXJweR1PSESLGgGo4/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "drews-eleventh-movie",
+    title: "Drew's Eleventh Movie",
+    people: ["drew", "reid", "elsie"],
+    years: [2009, 2010, 2011],
+    description: "It's official, they're a band! Rocking moments, Maple Syrup magic, Winter Wonderland with Grandma, and Baseball memories.",
+    videoUrl: "https://drive.google.com/file/d/1aGmfdkR1sTmsY1QerctD-ckJ-9jXCg4J/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "reids-first-movie",
+    title: "Reid's First Movie",
+    people: ["reid", "drew"],
+    years: [2003, 2004],
+    description: "The Man, The Myth, The... Ice Cream Cone! A curious, happy baby boy.",
+    videoUrl: "https://drive.google.com/file/d/1sHFLYCcT8CFLN2vrdogPkbQSByzZeBHC/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "reids-second-movie",
+    title: "Reid's Second Movie",
+    people: ["reid", "drew"],
+    years: [2004, 2005],
+    description: "Ah.. 2004, the year we discovered John Deere, Cows, and how to walk in style.",
+    videoUrl: "https://drive.google.com/file/d/1eUTK-qzM23riKBGdqQ4oWSPqeEJ2qbDG/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "reids-third-movie",
+    title: "Reid's Third Movie",
+    people: ["reid", "drew", "bryan"],
+    years: [2005, 2006],
+    description: "WARNING: Nakey Baby! Let's see what all the hype about s'mores is about, and why tractors are literally the coolest thing ever.",
+    videoUrl: "https://drive.google.com/file/d/1wsVaKLAey-wTaSy1W15UmnHuaLi352eD/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "reids-fourth-movie",
+    title: "Reid's Fourth Movie",
+    people: ["reid", "drew", "bryan"],
+    years: [2006, 2007],
+    description: "The chicken man! Also, the Kangaroo man, the money man, and the infamous \"cool man\".",
+    videoUrl: "https://drive.google.com/file/d/1jdhzOhPXVFL1LIdowjN3jp4cSTc_VqP3/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "reids-rock-n-roll-movie",
+    title: "Reid's Rock N Roll Movie",
+    people: ["reid", "drew", "elsie", "bryan"],
+    years: [2006, 2007],
+    description: "The tenacious trio! Also, who knew Reid was a dancing star? Check out this cool guy's vibes.",
+    videoUrl: "https://drive.google.com/file/d/1sSUIuAJvBzjA8hIPRxiY2Rz3QVmv8iGu/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "bryans-first-movie",
+    title: "Bryan's First Movie",
+    people: ["bryan"],
+    years: [],
+    description: "The boy who started it all. A lover of cats, grandma, and of course, the coolest video games!",
+    videoUrl: "https://drive.google.com/file/d/1zPP4NnbYUSagfpjgIHTKk5tCH4AqH2n6/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "bryans-tenth-movie",
+    title: "Bryan's Tenth Movie",
+    people: ["bryan", "drew", "reid"],
+    years: [],
+    description: "A Karate master, a rocket scientist, and a real thrill-seeker!",
+    videoUrl: "https://drive.google.com/file/d/1v_sm6YvRwAR8c6SIt9jtK15SY149GrVn/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "bryan-back-to-the-future",
+    title: "Bryan: Back To The Future",
+    people: ["bryan"],
+    years: [],
+    description: "This one is truly special. It goes back to the beginning!",
+    videoUrl: "https://drive.google.com/file/d/1v_sm6YvRwAR8c6SIt9jtK15SY149GrVn/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "grandma-loveys-movie",
+    title: "Grandma Lovey's Movie",
+    people: ["lovey", "wally"],
+    years: [],
+    description: "Let's journey back to early days of the Olson family together with a heartwarming history of Grandma Lovey! It's a great love story.",
+    videoUrl: "https://drive.google.com/file/d/12B60pDSf4Qu-aukAcUE1ZnWBHdjAIIMA/view?usp=sharing",
+    thumbnailUrl: ""
+  },
+  {
+    id: "grandpa-wallys-movie",
+    title: "Grandpa Wally's Movie",
+    people: ["lovey", "wally"],
+    years: [],
+    description: "Let's journey back to early days of the Olson family together with a heartwarming history of Grandpa Wally! It's a great love story.",
+    videoUrl: "https://drive.google.com/file/d/1MABN4Io5x_NgnLwjBMtHoLL8j7Uxm_0h/view?usp=sharing",
+    thumbnailUrl: ""
+  }
 ];
 
-// If no custom entries are defined, auto-populate with the 12 mock birthday movies for all 6 kids.
-if (rawMovieEntries.length === 0) {
-  const startYears = { drew: 2011, bryan: 2013, reid: 2015, elsie: 2016, alex: 2018, nate: 2020 };
-  Object.keys(childrenConfig).forEach((childKey) => {
-    for (let age = 1; age <= 12; age++) {
-      rawMovieEntries.push({
-        childKey: childKey,
-        age: age,
-        year: startYears[childKey] + (age - 1)
-      });
-    }
-  });
-}
-
-// Compile raw movie entries into full dataset, filling in cozy defaults for mock files
-const movieData = rawMovieEntries.map((entry, index) => {
-  const child = childrenConfig[entry.childKey];
-  if (!child) return null;
-  const age = entry.age;
-  const year = entry.year;
-  const videoIndex = index % sampleVideos.length;
-
-  return {
-    id: entry.id || `${entry.childKey}-age-${age}`,
-    title: entry.title || `${child.name}'s ${age}${getOrdinalSuffix(age)} Birthday`,
-    childKey: entry.childKey,
-    childName: child.name,
-    age: age,
-    year: year,
-    videoUrl: entry.videoUrl || sampleVideos[videoIndex],
-    description: entry.description || `A snapshot of ${child.name} celebrating their ${age}${getOrdinalSuffix(age)} birthday in Minnesota. ${milestones[age] || "Celebrating with family and friends at the cabin."} This birthday movie captures the laughter, the gifts, and the cozy memories.`,
-    duration: entry.duration || `${1 + (videoIndex % 3)}:${15 + (age * 3)}`,
-    thumbnailEmoji: child.icon
-  };
-}).filter(Boolean);
-
-// Helper for birthday numbers (1st, 2nd, 3rd...)
-function getOrdinalSuffix(i) {
-  var j = i % 10, k = i % 100;
-  if (j == 1 && k != 11) return "st";
-  if (j == 2 && k != 12) return "nd";
-  if (j == 3 && k != 13) return "rd";
-  return "th";
-}
-
-// 3. Application State
-const state = {
-  currentTab: "dashboard",
-  filters: {
-    search: "",
-    child: "all"
-  },
-  activeVideo: null
-};
-
-// 4. DOM Selectors
-const DOM = {
-  body: document.body,
-  themeToggle: document.getElementById("theme-toggle"),
-  tabButtons: document.querySelectorAll(".tab-btn"),
-  tabViews: document.querySelectorAll(".tab-view"),
-  
-  // Dashboard
-  profileCards: document.querySelectorAll(".profile-card"),
-  
-  // Archive View
-  searchInput: document.getElementById("search-input"),
-  clearSearchBtn: document.getElementById("clear-search"),
-  childFilters: document.getElementById("child-filters"),
-  videoGrid: document.getElementById("video-grid"),
-  emptyState: document.getElementById("empty-state"),
-  resetFiltersBtn: document.getElementById("reset-filters-btn"),
-  activeFiltersSummary: document.getElementById("active-filters-summary"),
-  
-
-  // Modal Player Dialog
-  videoModal: document.getElementById("video-modal"),
-  modalCloseBtn: document.getElementById("modal-close"),
-  modalVideo: document.getElementById("modal-video"),
-  videoErrorOverlay: document.getElementById("video-error"),
-  videoDirectLink: document.getElementById("video-direct-link"),
-  modalTitle: document.getElementById("modal-title"),
-  modalDescription: document.getElementById("modal-description"),
-  modalChildBadge: document.getElementById("modal-child-badge"),
-  modalAgeBadge: document.getElementById("modal-age-badge"),
-  modalYearBadge: document.getElementById("modal-year-badge"),
-  
-  // Guestbook Comments
-  commentsList: document.getElementById("modal-comments-list"),
-  commentForm: document.getElementById("comment-form"),
-  commentAuthorInput: document.getElementById("comment-author"),
-  commentTextInput: document.getElementById("comment-text"),
-  
-  // Footer Links
-  footerLinks: document.querySelectorAll(".cabin-footer a")
-};
-
 // ==========================================================================
-// Google Drive Stream URL Parser
+// Google Drive & Video URL Parser
 // ==========================================================================
-// Converts standard Google Drive sharing links into direct streamable links.
-// Example: https://drive.google.com/file/d/1A2B3C4D/view?usp=sharing
-// Converts to: https://docs.google.com/uc?export=download&id=1A2B3C4D
+// Converts Google Drive share links into:
+// - embedUrl        : https://drive.google.com/file/d/<FILE_ID>/preview (reliable full-screen streaming)
+// - autoThumbnailUrl: https://drive.google.com/thumbnail?id=<FILE_ID>&sz=w1000
 function parseVideoUrl(url) {
-  if (!url) return "";
-  
-  // If it's a standard direct mp4 link, keep it
-  if (url.endsWith(".mp4") || url.includes("commondatastorage.googleapis.com")) {
-    return { streamUrl: url, isGoogleDrive: false };
+  if (!url) {
+    return { isGoogleDrive: false, streamUrl: "", embedUrl: "", autoThumbnailUrl: "", directUrl: "" };
   }
 
-  // Regex to match Google Drive sharing url formats
   const driveRegexes = [
-    /\/file\/d\/([a-zA-Z0-9_-]+)\//,
-    /id=([a-zA-Z0-9_-]+)/,
-    /open\?id=([a-zA-Z0-9_-]+)/,
+    /\/file\/d\/([a-zA-Z0-9_-]+)/,
+    /[?&]id=([a-zA-Z0-9_-]+)/,
     /\/d\/([a-zA-Z0-9_-]+)/
   ];
 
-  for (let regex of driveRegexes) {
+  for (const regex of driveRegexes) {
     const match = url.match(regex);
     if (match && match[1]) {
       const fileId = match[1];
       return {
-        streamUrl: `https://docs.google.com/uc?export=download&id=${fileId}`,
         isGoogleDrive: true,
-        fileId: fileId,
+        fileId,
+        embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+        autoThumbnailUrl: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`,
         directUrl: url
       };
     }
   }
 
-  // Fallback
-  return { streamUrl: url, isGoogleDrive: false };
+  return {
+    isGoogleDrive: false,
+    streamUrl: url,
+    embedUrl: "",
+    autoThumbnailUrl: "",
+    directUrl: url
+  };
+}
+
+// Helpers to normalize single, comma-separated, or array people/years
+function normalizePeopleList(raw) {
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === "string"
+      ? raw.split(",")
+      : [];
+  const cleaned = [...new Set(
+    list
+      .map((p) => String(p).trim().toLowerCase())
+      .filter((p) => p && childrenConfig[p])
+  )];
+  return cleaned.length > 0 ? cleaned : ["family"];
+}
+
+function normalizeYearsList(raw) {
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === "string"
+      ? raw.split(",")
+      : raw != null
+        ? [raw]
+        : [];
+  return [...new Set(
+    list
+      .map((y) => parseInt(String(y).trim(), 10))
+      .filter((y) => !Number.isNaN(y))
+  )].sort((a, b) => a - b);
+}
+
+function formatYearLabel(years) {
+  if (!years || years.length === 0) return "Classic";
+  if (years.length === 1) return String(years[0]);
+  const isContiguous = years.every((y, idx) => idx === 0 || y === years[idx - 1] + 1);
+  return isContiguous ? `${years[0]}–${years[years.length - 1]}` : years.join(", ");
+}
+
+function formatPeopleShortLabel(peopleKeys) {
+  const names = peopleKeys.map((key) => childrenConfig[key].name);
+  if (names.length <= 2) return names.join(", ");
+  return `${names[0]}, ${names[1]} +${names.length - 2}`;
+}
+
+// Compile raw entries into normalized movie objects
+const movieData = rawMovieEntries.map((entry, index) => {
+  const peopleKeys = normalizePeopleList(entry.people ?? entry.person ?? entry.childKey);
+  const primaryKey = peopleKeys[0];
+  const primaryPerson = childrenConfig[primaryKey] || childrenConfig.family;
+  const years = normalizeYearsList(entry.years ?? entry.year);
+  const yearLabel = formatYearLabel(years);
+  const parsed = parseVideoUrl(entry.videoUrl);
+
+  return {
+    id: entry.id || `${primaryKey}-${years[0]}-${index + 1}`,
+    title: entry.title || `${primaryPerson.name} Home Movie (${yearLabel})`,
+    childKey: primaryKey,
+    childName: primaryPerson.name,
+    peopleKeys,
+    peopleNames: peopleKeys.map((key) => childrenConfig[key].name),
+    peopleShortLabel: formatPeopleShortLabel(peopleKeys),
+    year: years[0],
+    years,
+    yearLabel,
+    description: entry.description || "A treasured Olson family home video preserved from DVD.",
+    videoUrl: entry.videoUrl || "",
+    thumbnailUrl: entry.thumbnailUrl || parsed.autoThumbnailUrl || "",
+    thumbnailEmoji: primaryPerson.icon,
+    parsedMedia: parsed
+  };
+});
+
+// ==========================================================================
+// 3. Application State
+// ==========================================================================
+const state = {
+  currentTab: "archive",
+  filters: {
+    search: "",
+    child: "all",
+    year: "all"
+  },
+  activeMovie: null
+};
+
+// ==========================================================================
+// 4. DOM Selectors
+// ==========================================================================
+const DOM = {
+  body: document.body,
+  brandHomeLink: document.getElementById("brand-home-link"),
+  themeToggle: document.getElementById("theme-toggle"),
+  tabButtons: document.querySelectorAll(".tab-btn"),
+  tabViews: document.querySelectorAll(".tab-view"),
+
+  // DVD Shelf View
+  shelfHeading: document.getElementById("shelf-heading"),
+  searchInput: document.getElementById("search-input"),
+  clearSearchBtn: document.getElementById("clear-search"),
+  childFilters: document.getElementById("child-filters"),
+  yearFilter: document.getElementById("year-filter"),
+  dvdShelfContainer: document.getElementById("dvd-shelf-container"),
+  emptyState: document.getElementById("empty-state"),
+  resetFiltersBtn: document.getElementById("reset-filters-btn"),
+  activeFiltersSummary: document.getElementById("active-filters-summary"),
+
+  // Movie Product Page View
+  backToShelfBtn: document.getElementById("back-to-shelf-btn"),
+  productBreadcrumb: document.getElementById("product-breadcrumb"),
+  productThumbnailTrigger: document.getElementById("product-thumbnail-trigger"),
+  productThumbnailFrame: document.getElementById("product-thumbnail-frame"),
+  productThumbnailImg: document.getElementById("product-thumbnail-img"),
+  productThumbnailFallback: document.getElementById("product-thumbnail-fallback"),
+  productPeopleBadges: document.getElementById("product-people-badges"),
+  productYearBadge: document.getElementById("product-year-badge"),
+  productTitle: document.getElementById("product-title"),
+  productDescription: document.getElementById("product-description"),
+  productWatchBtn: document.getElementById("product-watch-btn"),
+  relatedShelfSection: document.getElementById("related-shelf-section"),
+  relatedShelfHeading: document.getElementById("related-shelf-heading"),
+  relatedShelfContainer: document.getElementById("related-shelf-container"),
+
+  // Guestbook Comments
+  commentsList: document.getElementById("product-comments-list"),
+  commentForm: document.getElementById("comment-form"),
+  commentAuthorInput: document.getElementById("comment-author"),
+  commentTextInput: document.getElementById("comment-text"),
+
+  // Full-Screen Cinema Player Dialog
+  fullscreenModal: document.getElementById("fullscreen-player-modal"),
+  fullscreenPlayerTitle: document.getElementById("fullscreen-player-title"),
+  fullscreenCloseBtn: document.getElementById("fullscreen-close-btn"),
+  fullscreenIframe: document.getElementById("fullscreen-iframe"),
+  fullscreenVideo: document.getElementById("fullscreen-video"),
+
+  // Footer Links
+  footerLinks: document.querySelectorAll(".cabin-footer a")
+};
+
+// ==========================================================================
+// Cabin SVG Artwork Helper (Used when no thumbnail image is available)
+// ==========================================================================
+function buildCabinArtworkSVG(movie) {
+  return `
+    <svg class="dvd-cover-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHTML(movie.title)} cover artwork">
+      <rect width="400" height="300" fill="var(--theme-${movie.childKey}-secondary)"/>
+      <path d="M120,220 L120,170 L280,170 L280,220 Z" fill="#5d4037" stroke="#3e2723" stroke-width="3"/>
+      <polygon points="100,170 200,100 300,170" fill="#a82043" stroke="#3e2723" stroke-width="3"/>
+      <rect x="180" y="180" width="40" height="40" fill="#ebdcb9" stroke="#3e2723" stroke-width="2"/>
+      <line x1="200" y1="180" x2="200" y2="220" stroke="#3e2723" stroke-width="2"/>
+      <line x1="180" y1="200" x2="220" y2="200" stroke="#3e2723" stroke-width="2"/>
+      <polygon points="60,240 30,190 90,190" fill="#2c5c42"/>
+      <polygon points="60,200 40,160 80,160" fill="#2c5c42"/>
+      <polygon points="340,240 310,180 370,180" fill="#2c5c42"/>
+      <polygon points="340,190 320,140 360,140" fill="#2c5c42"/>
+      <rect x="55" y="240" width="10" height="20" fill="#3e2723"/>
+      <rect x="335" y="240" width="10" height="20" fill="#3e2723"/>
+      <rect y="250" width="400" height="50" fill="#d3c7a9" opacity="0.6"/>
+      <text x="200" y="54" font-family="'Lora', Georgia, serif" font-weight="bold" font-size="22" fill="var(--theme-${movie.childKey}-primary)" text-anchor="middle">
+        ${movie.thumbnailEmoji} ${escapeHTML(movie.yearLabel)}
+      </text>
+    </svg>
+  `;
 }
 
 // ==========================================================================
@@ -188,8 +393,8 @@ function parseVideoUrl(url) {
 function initEventListeners() {
   // Theme Toggle Button
   DOM.themeToggle.addEventListener("click", toggleTheme);
-  
-  // Monitor OS prefers-color-scheme theme changes
+
+  // Monitor OS prefers-color-scheme changes
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
     if (!localStorage.getItem("color-scheme")) {
       const newTheme = e.matches ? "dark" : "light";
@@ -198,39 +403,32 @@ function initEventListeners() {
     }
   });
 
-  // Tab Buttons
-  DOM.tabButtons.forEach(btn => {
+  // Brand Home Link -> DVD Shelf
+  if (DOM.brandHomeLink) {
+    DOM.brandHomeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab("archive", { focusTarget: DOM.shelfHeading });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Top Navigation Tabs
+  DOM.tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       switchTab(btn.dataset.tab);
     });
   });
 
   // Footer Navigation Links
-  DOM.footerLinks.forEach(link => {
+  DOM.footerLinks.forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
       switchTab(link.dataset.link);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
-  // Dashboard Child Profiles
-  DOM.profileCards.forEach(card => {
-    card.addEventListener("click", () => {
-      const childKey = card.dataset.child;
-      // Pre-filter archive view to this child
-      updateFilter("child", childKey);
-      
-      // Update the active state in UI filter buttons
-      document.querySelectorAll("#child-filters .filter-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === childKey);
-      });
-      
-      switchTab("archive");
-    });
-  });
-
-  // Search Input Actions
+  // Search Input
   DOM.searchInput.addEventListener("input", (e) => {
     const val = e.target.value;
     DOM.clearSearchBtn.hidden = val.trim() === "";
@@ -244,30 +442,53 @@ function initEventListeners() {
     DOM.searchInput.focus();
   });
 
-  // Archive Filter Buttons
+  // Person Filter Pills
   DOM.childFilters.addEventListener("click", (e) => {
     if (e.target.classList.contains("filter-btn")) {
-      DOM.childFilters.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-      e.target.classList.add("active");
-      updateFilter("child", e.target.dataset.filter);
+      const selected = e.target.dataset.filter;
+      syncPersonFilterButtons(selected);
+      updateFilter("child", selected);
     }
+  });
+
+  // Year Filter Dropdown
+  DOM.yearFilter.addEventListener("change", (e) => {
+    updateFilter("year", e.target.value);
   });
 
   // Reset Filters Button
   DOM.resetFiltersBtn.addEventListener("click", resetAllFilters);
 
-  // Dialog Close Handlers
-  DOM.modalCloseBtn.addEventListener("click", closeVideoModal);
-  
-  // Close dialog on clicking backdrop
-  DOM.videoModal.addEventListener("click", (e) => {
-    if (e.target === DOM.videoModal) {
-      closeVideoModal();
-    }
+  // Product Page Navigation & Full-Screen Triggers
+  DOM.backToShelfBtn.addEventListener("click", () => {
+    switchTab("archive", { focusTarget: DOM.shelfHeading });
   });
 
-  // Handle comment form submissions
+  DOM.productThumbnailTrigger.addEventListener("click", () => {
+    if (state.activeMovie) openFullscreenPlayer(state.activeMovie);
+  });
+
+  attach3dTiltInteraction(DOM.productThumbnailTrigger, DOM.productThumbnailFrame, 6);
+
+  DOM.productWatchBtn.addEventListener("click", () => {
+    if (state.activeMovie) openFullscreenPlayer(state.activeMovie);
+  });
+
+  // Full-Screen Dialog Controls & Native Close Teardown (handles Esc + Close button)
+  DOM.fullscreenCloseBtn.addEventListener("click", () => {
+    DOM.fullscreenModal.close();
+  });
+
+  DOM.fullscreenModal.addEventListener("close", teardownFullscreenPlayer);
+
+  // Guestbook Comment Form
   DOM.commentForm.addEventListener("submit", handleCommentSubmit);
+}
+
+function syncPersonFilterButtons(activeKey) {
+  DOM.childFilters.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.filter === activeKey);
+  });
 }
 
 // ==========================================================================
@@ -276,7 +497,6 @@ function initEventListeners() {
 function toggleTheme() {
   const currentTheme = document.documentElement.getAttribute("data-theme");
   const newTheme = currentTheme === "dark" ? "light" : "dark";
-  
   document.documentElement.setAttribute("data-theme", newTheme);
   localStorage.setItem("color-scheme", newTheme);
   updateThemeToggleButton(newTheme);
@@ -294,86 +514,169 @@ function updateThemeToggleButton(theme) {
 }
 
 // ==========================================================================
-// Tab & Page View Controller
+// SPA View Controller & Router (#dashboard, #archive, #movie/<id>)
 // ==========================================================================
-function switchTab(tabId) {
-  state.currentTab = tabId;
+function setActiveView(viewId, activeTabNavId) {
+  state.currentTab = viewId;
 
-  // Toggle button active classes
-  DOM.tabButtons.forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.tab === tabId);
+  DOM.tabButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === activeTabNavId);
   });
 
-  // Toggle view active classes
-  DOM.tabViews.forEach(view => {
-    view.classList.toggle("active", view.id === `view-${tabId}`);
+  DOM.tabViews.forEach((view) => {
+    view.classList.toggle("active", view.id === `view-${viewId}`);
   });
-
-  // Custom setup tasks when changing tabs
-  if (tabId === "archive") {
-    renderVideoGrid();
-  }
-
-  // Update URL Hash to keep history state in sync
-  window.history.pushState(null, "", `#${tabId}`);
 }
 
-// Handle browser history back/forward buttons
-window.addEventListener("hashchange", () => {
-  const hash = window.location.hash.replace("#", "");
-  if (hash && ["dashboard", "archive"].includes(hash)) {
-    switchTab(hash);
+function runWithViewTransition(updateDomFn, focusTarget, cleanupFn) {
+  if (!document.startViewTransition) {
+    updateDomFn();
+    if (focusTarget) focusTarget.focus();
+    if (cleanupFn) cleanupFn();
+    return;
   }
-});
+
+  const transition = document.startViewTransition(() => {
+    updateDomFn();
+  });
+
+  transition.finished.finally(() => {
+    if (focusTarget) focusTarget.focus();
+    if (cleanupFn) cleanupFn();
+  });
+}
+
+function switchTab(tabId, options = {}) {
+  const { skipHistory = false, focusTarget = null } = options;
+
+  runWithViewTransition(
+    () => {
+      setActiveView(tabId, tabId);
+      if (tabId === "archive") {
+        if (state.filters.child !== "all") {
+          DOM.body.setAttribute("data-active-theme", state.filters.child);
+        } else {
+          DOM.body.removeAttribute("data-active-theme");
+        }
+        renderDvdShelf();
+      } else {
+        DOM.body.removeAttribute("data-active-theme");
+      }
+    },
+    focusTarget,
+    cleanupTransitionMarkers
+  );
+
+  if (!skipHistory) {
+    const targetHash = `#${tabId}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, "", targetHash);
+    }
+  }
+}
+
+function cleanupTransitionMarkers() {
+  document.querySelectorAll(".transition-source").forEach((el) => el.classList.remove("transition-source"));
+  DOM.productThumbnailFrame.classList.remove("transition-target");
+}
+
+function handleRouteFromHash() {
+  const rawHash = window.location.hash.replace(/^#/, "");
+
+  if (rawHash.startsWith("movie/")) {
+    const movieId = decodeURIComponent(rawHash.slice("movie/".length));
+    const found = movieData.find((m) => m.id === movieId);
+    if (found) {
+      openMoviePage(found.id, { skipHistory: true });
+      return;
+    }
+    // Fallback to shelf if movie ID is unknown
+    switchTab("archive", { skipHistory: true });
+    return;
+  }
+
+  // Default route is always the DVD Shelf
+  switchTab("archive", { skipHistory: true });
+}
+
+window.addEventListener("hashchange", handleRouteFromHash);
 
 // ==========================================================================
-// Filtering State Machine
+// Filtering State Machine (Search + Person + Year)
 // ==========================================================================
+function populatePersonFilters() {
+  const presentKeys = [...new Set(movieData.flatMap((m) => m.peopleKeys))];
+  // Keep natural order defined in childrenConfig
+  const orderedKeys = Object.keys(childrenConfig).filter((k) => presentKeys.includes(k));
+
+  DOM.childFilters.innerHTML = `<button class="filter-btn active" data-filter="all">All</button>`;
+  orderedKeys.forEach((key) => {
+    const person = childrenConfig[key];
+    const btn = document.createElement("button");
+    btn.className = "filter-btn";
+    btn.dataset.filter = key;
+    btn.textContent = `${person.icon} ${person.name}`;
+    DOM.childFilters.appendChild(btn);
+  });
+}
+
+function populateYearFilter() {
+  const uniqueYears = [...new Set(movieData.flatMap((m) => m.years))].sort((a, b) => a - b);
+  DOM.yearFilter.innerHTML = `<option value="all">All Years</option>`;
+  uniqueYears.forEach((yr) => {
+    const option = document.createElement("option");
+    option.value = String(yr);
+    option.textContent = String(yr);
+    DOM.yearFilter.appendChild(option);
+  });
+}
+
 function updateFilter(filterType, value) {
   state.filters[filterType] = value;
-  
-  // Set body theme dynamic attributes for custom child coloring
+
   if (filterType === "child") {
-    DOM.body.setAttribute("data-active-theme", value);
+    if (value === "all") {
+      DOM.body.removeAttribute("data-active-theme");
+    } else {
+      DOM.body.setAttribute("data-active-theme", value);
+    }
   }
 
-  renderVideoGrid();
+  renderDvdShelf();
 }
 
 function resetAllFilters() {
   state.filters.search = "";
   state.filters.child = "all";
+  state.filters.year = "all";
   DOM.body.removeAttribute("data-active-theme");
 
   DOM.searchInput.value = "";
   DOM.clearSearchBtn.hidden = true;
+  DOM.yearFilter.value = "all";
+  syncPersonFilterButtons("all");
 
-  // Reset active classes on filter rows
-  DOM.childFilters.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.filter === "all");
-  });
-
-  renderVideoGrid();
+  renderDvdShelf();
 }
 
-// Filters logic for data subset selection
 function getFilteredData() {
-  return movieData.filter(movie => {
-    // 1. Search Query Filter
+  return movieData.filter((movie) => {
     if (state.filters.search) {
       const query = state.filters.search.toLowerCase();
       const matchTitle = movie.title.toLowerCase().includes(query);
-      const matchYear = movie.year.toString().includes(query);
+      const matchYear = movie.years.some((yr) => String(yr).includes(query)) || movie.yearLabel.includes(query);
       const matchDesc = movie.description.toLowerCase().includes(query);
-      const matchChild = movie.childName.toLowerCase().includes(query);
-      
-      if (!matchTitle && !matchYear && !matchDesc && !matchChild) {
+      const matchPerson = movie.peopleNames.some((name) => name.toLowerCase().includes(query));
+      if (!matchTitle && !matchYear && !matchDesc && !matchPerson) {
         return false;
       }
     }
 
-    // 2. Child Person Filter
-    if (state.filters.child !== "all" && movie.childKey !== state.filters.child) {
+    if (state.filters.child !== "all" && !movie.peopleKeys.includes(state.filters.child)) {
+      return false;
+    }
+
+    if (state.filters.year !== "all" && !movie.years.includes(parseInt(state.filters.year, 10))) {
       return false;
     }
 
@@ -382,156 +685,281 @@ function getFilteredData() {
 }
 
 // ==========================================================================
-// DOM Renderers: Video Cards & Timeline Items
+// 3D Digital DVD Shelf Renderer
 // ==========================================================================
+function createDvdCaseHTML(movie, index = 0) {
+  const safeTitle = escapeHTML(movie.title);
+  const safePeople = escapeHTML(movie.peopleShortLabel);
+  const safeYear = escapeHTML(movie.yearLabel);
+  const artworkMarkup = movie.thumbnailUrl
+    ? `<img class="dvd-cover-img" src="${escapeHTML(movie.thumbnailUrl)}" alt="${safeTitle}" loading="lazy" data-fallback-id="${escapeHTML(movie.id)}">`
+    : buildCabinArtworkSVG(movie);
 
-// Build Polaroid HTML Cards
-function createVideoCardHTML(movie) {
-  const child = childrenConfig[movie.childKey];
   return `
-    <article class="video-card" data-id="${movie.id}">
-      <div class="card-thumbnail-container">
-        <!-- Card SVG Forest Illustration/Placeholder -->
-        <svg class="card-thumbnail" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-          <!-- Sky backdrop based on child style -->
-          <rect width="400" height="300" fill="var(--theme-${movie.childKey}-secondary)"/>
-          
-          <!-- Minnesota Cabin Vector Detail -->
-          <path d="M120,220 L120,170 L280,170 L280,220 Z" fill="#5d4037" stroke="#3e2723" stroke-width="3"/>
-          <polygon points="100,170 200,100 300,170" fill="#a82043" stroke="#3e2723" stroke-width="3"/>
-          <rect x="180" y="180" width="40" height="40" fill="#ebdcb9" stroke="#3e2723" stroke-width="2"/>
-          <line x1="200" y1="180" x2="200" y2="220" stroke="#3e2723" stroke-width="2"/>
-          <line x1="180" y1="200" x2="220" y2="200" stroke="#3e2723" stroke-width="2"/>
-          
-          <!-- Pine trees in foreground -->
-          <polygon points="60,240 30,190 90,190" fill="#2c5c42"/>
-          <polygon points="60,200 40,160 80,160" fill="#2c5c42"/>
-          <polygon points="340,240 310,180 370,180" fill="#2c5c42"/>
-          <polygon points="340,190 320,140 360,140" fill="#2c5c42"/>
-          <rect x="55" y="240" width="10" height="20" fill="#3e2723"/>
-          <rect x="335" y="240" width="10" height="20" fill="#3e2723"/>
-          
-          <!-- Ground snow/soil -->
-          <rect y="250" width="400" height="50" fill="#d3c7a9" opacity="0.6"/>
-          
-          <!-- Graphic Text -->
-          <text x="200" y="50" font-family="'Lora', Georgia, serif" font-weight="bold" font-size="20" fill="var(--theme-${movie.childKey}-primary)" text-anchor="middle">
-            ${movie.thumbnailEmoji} Age ${movie.age}
-          </text>
-        </svg>
-
-        <!-- Floating Labels -->
-        <span class="card-child-label var-bg" style="background-color: var(--theme-${movie.childKey}-primary);">${movie.childName}</span>
-        <span class="card-year-label">${movie.year}</span>
-        
-        <!-- Hover Play Button overlay -->
-        <div class="play-overlay">
-          <div class="play-button-icon" style="color: var(--theme-${movie.childKey}-primary);">▶</div>
+    <button type="button" class="dvd-case-btn" data-id="${escapeHTML(movie.id)}"
+      style="--case-accent: var(--theme-${movie.childKey}-primary); --case-index: ${index};"
+      aria-label="Open ${safeTitle} (${safeYear})">
+      <div class="dvd-case">
+        <div class="dvd-disc" aria-hidden="true"></div>
+        <div class="dvd-spine" aria-hidden="true">
+          <span class="dvd-spine-text">${safeTitle} • ${safeYear}</span>
+        </div>
+        <div class="dvd-cover">
+          <div class="dvd-top-band">
+            <span>DVD VIDEO</span>
+            <span class="dvd-year-pill">${safeYear}</span>
+          </div>
+          <div class="dvd-cover-art">
+            ${artworkMarkup}
+          </div>
+          <div class="dvd-cover-footer">
+            <span class="dvd-cover-person">${movie.thumbnailEmoji} ${safePeople}</span>
+            <div class="dvd-cover-title">${safeTitle}</div>
+          </div>
         </div>
       </div>
-      <div class="card-caption">
-        <h4>${movie.title}</h4>
-        <span class="card-age-tag">Age ${movie.age} Movie (${movie.duration})</span>
-      </div>
-    </article>
+      <div class="dvd-shelf-shadow" aria-hidden="true"></div>
+    </button>
   `;
 }
 
-// Render Video Grid Section
-function renderVideoGrid() {
-  const filtered = getFilteredData();
-  
-  // Update showing count label
-  if (filtered.length === movieData.length) {
-    DOM.activeFiltersSummary.textContent = `Showing all ${movieData.length} birthday movies`;
-  } else {
-    DOM.activeFiltersSummary.textContent = `Found ${filtered.length} of ${movieData.length} movies matching criteria`;
-  }
-
-  // Clear Grid
-  DOM.videoGrid.innerHTML = "";
-
-  if (filtered.length === 0) {
-    DOM.videoGrid.hidden = true;
-    DOM.emptyState.hidden = false;
-    return;
-  }
-
-  DOM.videoGrid.hidden = false;
-  DOM.emptyState.hidden = true;
-
-  // Insert cards
-  filtered.forEach(movie => {
-    DOM.videoGrid.insertAdjacentHTML("beforeend", createVideoCardHTML(movie));
-  });
-
-  // Attach card click handlers
-  DOM.videoGrid.querySelectorAll(".video-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const movieId = card.dataset.id;
-      const movie = movieData.find(m => m.id === movieId);
-      if (movie) openVideoModal(movie);
+function attachCoverFallbackHandlers(container) {
+  container.querySelectorAll(".dvd-cover-img").forEach((img) => {
+    img.addEventListener("error", () => {
+      const movieId = img.dataset.fallbackId;
+      const movie = movieData.find((m) => m.id === movieId);
+      if (movie && img.parentElement) {
+        img.parentElement.innerHTML = buildCabinArtworkSVG(movie);
+      }
     });
   });
 }
 
+function attach3dTiltInteraction(triggerEl, targetEl, maxDegrees = 12) {
+  if (!triggerEl || !targetEl) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// ==========================================================================
-// Modal Dialog Controls & Custom HTML5 Video Player
-// ==========================================================================
-function openVideoModal(movie) {
-  state.activeVideo = movie;
-  const child = childrenConfig[movie.childKey];
-  const parsedUrl = parseVideoUrl(movie.videoUrl);
+  triggerEl.addEventListener("pointermove", (e) => {
+    if (reducedMotion.matches) return;
+    const rect = triggerEl.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const tiltY = ((x - 0.5) * maxDegrees * 2).toFixed(2);
+    const tiltX = ((0.5 - y) * maxDegrees * 1.4).toFixed(2);
+    const sheenAngle = Math.round(95 + x * 45);
 
-  // Set modal details data
-  DOM.modalTitle.textContent = movie.title;
-  DOM.modalDescription.textContent = movie.description;
-  DOM.modalChildBadge.textContent = movie.childName;
-  DOM.modalChildBadge.style.backgroundColor = child.color;
-  DOM.modalAgeBadge.textContent = `Age ${movie.age}`;
-  DOM.modalYearBadge.textContent = `Year ${movie.year}`;
-
-  // Reset video source & load
-  DOM.modalVideo.src = parsedUrl.streamUrl;
-  DOM.modalVideo.load();
-
-  // If it's a Google Drive link, show a helper overlay in case streaming fails/permission issues
-  if (parsedUrl.isGoogleDrive) {
-    DOM.videoErrorOverlay.hidden = false;
-    DOM.videoDirectLink.href = parsedUrl.directUrl;
-    DOM.videoErrorOverlay.style.background = "rgba(0, 0, 0, 0.4)"; // overlay transparency
-    DOM.modalVideo.classList.add("blur-filter");
-  } else {
-    DOM.videoErrorOverlay.hidden = true;
-    DOM.modalVideo.classList.remove("blur-filter");
-  }
-
-  // Open native Modal dialog
-  DOM.videoModal.showModal();
-  
-  // Try to play video automatically
-  DOM.modalVideo.play().catch(error => {
-    console.log("Auto-play prevented by browser security policy. User interaction required.");
+    targetEl.style.setProperty("--tilt-y", `${tiltY}deg`);
+    targetEl.style.setProperty("--tilt-x", `${tiltX}deg`);
+    targetEl.style.setProperty("--sheen-angle", `${sheenAngle}deg`);
   });
 
-  // Render comments for this memory
-  renderCommentsList(movie.id);
-  
-  // Set modal colors to match the child theme dynamically
-  DOM.videoModal.setAttribute("style", `--accent-primary: var(--theme-${movie.childKey}-primary); --accent-secondary: var(--theme-${movie.childKey}-secondary);`);
+  triggerEl.addEventListener("pointerleave", () => {
+    targetEl.style.removeProperty("--tilt-y");
+    targetEl.style.removeProperty("--tilt-x");
+    targetEl.style.removeProperty("--sheen-angle");
+  });
 }
 
-function closeVideoModal() {
-  // Pause video and clear source to stop downloads
-  DOM.modalVideo.pause();
-  DOM.modalVideo.src = "";
-  DOM.videoModal.close();
-  state.activeVideo = null;
+function bindDvdCaseClicks(container) {
+  container.querySelectorAll(".dvd-case-btn").forEach((btn) => {
+    const caseEl = btn.querySelector(".dvd-case");
+    attach3dTiltInteraction(btn, caseEl, 11);
+
+    btn.addEventListener("click", () => {
+      const movieId = btn.dataset.id;
+      const coverEl = btn.querySelector(".dvd-cover");
+      openMoviePage(movieId, { sourceEl: coverEl });
+    });
+  });
+}
+
+function renderShelfUnitsInto(container, movies, itemsPerShelf = 4) {
+  container.innerHTML = "";
+
+  for (let i = 0; i < movies.length; i += itemsPerShelf) {
+    const rowMovies = movies.slice(i, i + itemsPerShelf);
+    const shelfUnit = document.createElement("div");
+    shelfUnit.className = "dvd-shelf-unit";
+    shelfUnit.innerHTML = `
+      <div class="dvd-shelf-row">
+        ${rowMovies.map((movie, idx) => createDvdCaseHTML(movie, i + idx)).join("")}
+      </div>
+      <div class="wood-shelf-plank" aria-hidden="true"></div>
+    `;
+    container.appendChild(shelfUnit);
+  }
+
+  attachCoverFallbackHandlers(container);
+  bindDvdCaseClicks(container);
+}
+
+function renderDvdShelf() {
+  const filtered = getFilteredData();
+  const totalCount = movieData.length;
+  const pluralTotal = totalCount === 1 ? "DVD" : "DVDs";
+  const pluralFiltered = filtered.length === 1 ? "DVD" : "DVDs";
+
+  if (filtered.length === totalCount) {
+    DOM.activeFiltersSummary.textContent = `Showing all ${totalCount} ${pluralTotal} on the cabin shelf`;
+  } else {
+    DOM.activeFiltersSummary.textContent = `Showing ${filtered.length} ${pluralFiltered} of ${totalCount} matching your filters`;
+  }
+
+  if (filtered.length === 0) {
+    DOM.dvdShelfContainer.innerHTML = "";
+    DOM.dvdShelfContainer.hidden = true;
+    DOM.emptyState.hidden = false;
+    return;
+  }
+
+  DOM.dvdShelfContainer.hidden = false;
+  DOM.emptyState.hidden = true;
+  renderShelfUnitsInto(DOM.dvdShelfContainer, filtered, 4);
 }
 
 // ==========================================================================
-// Family Guestbook & Comments Logic (Persisted locally on device via LocalStorage)
+// Dedicated Movie Product Page Controller
+// ==========================================================================
+function openMoviePage(movieId, options = {}) {
+  const { skipHistory = false, sourceEl = null } = options;
+  const movie = movieData.find((m) => m.id === movieId);
+  if (!movie) return;
+
+  state.activeMovie = movie;
+  const person = childrenConfig[movie.childKey] || childrenConfig.family;
+
+  // Prepare shared element view transition if coming from a clicked DVD cover
+  cleanupTransitionMarkers();
+  if (sourceEl) {
+    sourceEl.classList.add("transition-source");
+    DOM.productThumbnailFrame.classList.add("transition-target");
+  }
+
+  const updateProductDom = () => {
+    setActiveView("movie", "archive");
+    DOM.body.setAttribute("data-active-theme", movie.childKey);
+
+    DOM.productBreadcrumb.textContent = `DVD Shelf / ${movie.peopleNames.join(", ")} / ${movie.yearLabel}`;
+    DOM.productTitle.textContent = movie.title;
+    DOM.productDescription.textContent = movie.description;
+    DOM.productPeopleBadges.innerHTML = movie.peopleKeys
+      .map((key) => {
+        const p = childrenConfig[key];
+        return `<span class="child-badge" style="background-color: ${p.color};">${p.icon} ${escapeHTML(p.name)}</span>`;
+      })
+      .join("");
+    DOM.productYearBadge.textContent = movie.years.length === 0
+      ? "Classic Archive"
+      : movie.years.length > 1
+        ? `Years ${movie.yearLabel}`
+        : `Year ${movie.yearLabel}`;
+
+    // Configure thumbnail image with graceful SVG cabin artwork fallback
+    DOM.productThumbnailFallback.innerHTML = buildCabinArtworkSVG(movie);
+    if (movie.thumbnailUrl) {
+      DOM.productThumbnailImg.hidden = false;
+      DOM.productThumbnailFallback.hidden = true;
+      DOM.productThumbnailImg.alt = `${movie.title} thumbnail`;
+      DOM.productThumbnailImg.src = movie.thumbnailUrl;
+      DOM.productThumbnailImg.onerror = () => {
+        DOM.productThumbnailImg.hidden = true;
+        DOM.productThumbnailFallback.hidden = false;
+      };
+    } else {
+      DOM.productThumbnailImg.hidden = true;
+      DOM.productThumbnailImg.removeAttribute("src");
+      DOM.productThumbnailFallback.hidden = false;
+    }
+
+    renderCommentsList(movie.id);
+    renderRelatedShelf(movie);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  runWithViewTransition(updateProductDom, DOM.productTitle, cleanupTransitionMarkers);
+
+  if (!skipHistory) {
+    const targetHash = `#movie/${encodeURIComponent(movie.id)}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, "", targetHash);
+    }
+  }
+}
+
+function renderRelatedShelf(currentMovie) {
+  const others = movieData.filter((m) => m.id !== currentMovie.id);
+  if (others.length === 0) {
+    DOM.relatedShelfSection.hidden = true;
+    DOM.relatedShelfContainer.innerHTML = "";
+    return;
+  }
+
+  // Prioritize overlapping people or years, up to 4 DVDs
+  const sortedOthers = [...others].sort((a, b) => {
+    const peopleOverlapA = a.peopleKeys.filter((k) => currentMovie.peopleKeys.includes(k)).length;
+    const peopleOverlapB = b.peopleKeys.filter((k) => currentMovie.peopleKeys.includes(k)).length;
+    const yearOverlapA = a.years.filter((y) => currentMovie.years.includes(y)).length;
+    const yearOverlapB = b.years.filter((y) => currentMovie.years.includes(y)).length;
+    return (peopleOverlapB * 2 + yearOverlapB) - (peopleOverlapA * 2 + yearOverlapA);
+  }).slice(0, 4);
+
+  DOM.relatedShelfSection.hidden = false;
+  DOM.relatedShelfHeading.textContent = "📀 More DVDs on the Shelf";
+  renderShelfUnitsInto(DOM.relatedShelfContainer, sortedOthers, 4);
+}
+
+// ==========================================================================
+// Full-Screen Cinema Player (<dialog> + Native Fullscreen API)
+// ==========================================================================
+function openFullscreenPlayer(movie) {
+  const media = movie.parsedMedia;
+  DOM.fullscreenPlayerTitle.textContent = `${movie.title} (${movie.yearLabel})`;
+
+  if (media.isGoogleDrive && media.embedUrl) {
+    DOM.fullscreenVideo.hidden = true;
+    DOM.fullscreenVideo.pause();
+    DOM.fullscreenVideo.removeAttribute("src");
+
+    DOM.fullscreenIframe.hidden = false;
+    DOM.fullscreenIframe.title = `${movie.title} video player`;
+    DOM.fullscreenIframe.src = media.embedUrl;
+  } else {
+    DOM.fullscreenIframe.hidden = true;
+    DOM.fullscreenIframe.src = "";
+
+    DOM.fullscreenVideo.hidden = false;
+    DOM.fullscreenVideo.src = media.streamUrl;
+    DOM.fullscreenVideo.load();
+    DOM.fullscreenVideo.play().catch(() => {});
+  }
+
+  if (!DOM.fullscreenModal.open) {
+    DOM.fullscreenModal.showModal();
+  }
+
+  // Attempt native browser Fullscreen API for true edge-to-edge theater mode
+  if (DOM.fullscreenModal.requestFullscreen && !document.fullscreenElement) {
+    DOM.fullscreenModal.requestFullscreen().catch(() => {
+      // Graceful fallback: the 100vw x 100vh modal dialog still fills the entire browser window
+    });
+  }
+}
+
+function teardownFullscreenPlayer() {
+  DOM.fullscreenIframe.src = "";
+  DOM.fullscreenIframe.hidden = true;
+
+  DOM.fullscreenVideo.pause();
+  DOM.fullscreenVideo.removeAttribute("src");
+  DOM.fullscreenVideo.hidden = true;
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+// ==========================================================================
+// Family Guestbook & Comments Logic (Persisted locally via localStorage)
 // ==========================================================================
 function getComments(videoId) {
   const store = localStorage.getItem(`comments-${videoId}`);
@@ -553,78 +981,64 @@ function renderCommentsList(videoId) {
     return;
   }
 
-  comments.forEach(c => {
+  comments.forEach((c) => {
     const html = `
       <div class="comment-item">
         <div class="comment-meta">
           <span class="comment-author">${escapeHTML(c.author)}</span>
-          <span class="comment-date">${c.date}</span>
+          <span class="comment-date">${escapeHTML(c.date)}</span>
         </div>
         <div class="comment-text">${escapeHTML(c.text)}</div>
       </div>
     `;
     DOM.commentsList.insertAdjacentHTML("beforeend", html);
   });
-  
-  // Auto scroll to bottom of comments
+
   DOM.commentsList.scrollTop = DOM.commentsList.scrollHeight;
 }
 
 function handleCommentSubmit(e) {
   e.preventDefault();
-  if (!state.activeVideo) return;
+  if (!state.activeMovie) return;
 
   const author = DOM.commentAuthorInput.value.trim();
   const text = DOM.commentTextInput.value.trim();
-
   if (!author || !text) return;
 
   const newComment = {
-    author: author,
-    text: text,
-    date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+    author,
+    text,
+    date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
   };
 
-  saveComment(state.activeVideo.id, newComment);
-  renderCommentsList(state.activeVideo.id);
+  saveComment(state.activeMovie.id, newComment);
+  renderCommentsList(state.activeMovie.id);
 
-  // Clear text field, retain author name for ease of subsequent comments
   DOM.commentTextInput.value = "";
   DOM.commentTextInput.focus();
 }
 
-// Prevent HTML injections in comments
 function escapeHTML(str) {
-  return str.replace(/[&<>'"]/g, 
-    tag => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      "'": '&#39;',
-      '"': '&quot;'
-    }[tag] || tag)
-  );
+  return String(str).replace(/[&<>'"]/g, (tag) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "'": "&#39;",
+    '"': "&quot;"
+  }[tag] || tag));
 }
 
 // ==========================================================================
-// Initialization on page load
+// Initialization on Page Load
 // ==========================================================================
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Initialise core event handlers
   initEventListeners();
-  
-  // 2. Load preferred theme indicator
+  populatePersonFilters();
+  populateYearFilter();
+
   const activeTheme = document.documentElement.getAttribute("data-theme") || "light";
   updateThemeToggleButton(activeTheme);
 
-  // 3. Select Initial Tab based on URL Hash
-  const hash = window.location.hash.replace("#", "");
-  if (hash && ["dashboard", "archive"].includes(hash)) {
-    switchTab(hash);
-  } else {
-    switchTab("dashboard");
-  }
-
-  // 4. Render initial elements
-  renderVideoGrid();
+  renderDvdShelf();
+  handleRouteFromHash();
 });

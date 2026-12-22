@@ -41,6 +41,15 @@
   --theme-nate-primary: #0e7490; /* Forest Teal */
   --theme-nate-secondary: #f0f9fa;
 
+  --theme-family-primary: #6b4226; /* Cedar Hearth Brown */
+  --theme-family-secondary: #f8f1e7;
+
+  --theme-lovey-primary: #8b3a62; /* Wildflower Plum */
+  --theme-lovey-secondary: #faf0f5;
+
+  --theme-wally-primary: #7c5c36; /* Vintage Cedar Bronze */
+  --theme-wally-secondary: #f7f2eb;
+
   /* Active dynamic color - Defaults to Pine Green */
   --accent-primary: var(--color-pine);
   --accent-secondary: var(--color-pine-trans);
@@ -102,6 +111,15 @@
   --theme-nate-primary: #22d3ee;
   --theme-nate-secondary: rgba(34, 211, 238, 0.1);
 
+  --theme-family-primary: #d99b66;
+  --theme-family-secondary: rgba(217, 155, 102, 0.12);
+
+  --theme-lovey-primary: #e07aa8;
+  --theme-lovey-secondary: rgba(224, 122, 168, 0.12);
+
+  --theme-wally-primary: #c9a370;
+  --theme-wally-secondary: rgba(201, 163, 112, 0.12);
+
   --accent-primary: var(--color-pine);
   --accent-secondary: var(--color-pine-trans);
 
@@ -137,6 +155,18 @@
 [data-active-theme="nate"] {
   --accent-primary: var(--theme-nate-primary);
   --accent-secondary: var(--theme-nate-secondary);
+}
+[data-active-theme="family"] {
+  --accent-primary: var(--theme-family-primary);
+  --accent-secondary: var(--theme-family-secondary);
+}
+[data-active-theme="lovey"] {
+  --accent-primary: var(--theme-lovey-primary);
+  --accent-secondary: var(--theme-lovey-secondary);
+}
+[data-active-theme="wally"] {
+  --accent-primary: var(--theme-wally-primary);
+  --accent-secondary: var(--theme-wally-secondary);
 }
 
 /* Custom scrollbar fallbacks for WebKit browsers */
@@ -237,7 +267,25 @@ a:hover {
 .brand {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+  opacity: 0.95;
+}
+
+.lake-boat-svg {
+  width: 46px;
+  height: 46px;
+  display: block;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
 }
 
 .brand h1 {
@@ -617,14 +665,35 @@ a:hover {
 }
 
 /* ==========================================================================
-   2. Archive / Filtering Toolbar
+   2. Digital DVD Shelf & Filtering Toolbar
    ========================================================================== */
+.shelf-header-banner {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 1.75rem auto;
+}
+
+.shelf-header-banner h2 {
+  font-size: 2rem;
+  color: var(--color-pine);
+  margin-bottom: 0.45rem;
+}
+
+[data-theme="dark"] .shelf-header-banner h2 {
+  color: #ffffff;
+}
+
+.shelf-header-banner p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
 .filter-toolbar {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-md);
   padding: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.25rem;
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
@@ -690,6 +759,7 @@ a:hover {
   .filters-row {
     flex-direction: row;
     justify-content: space-between;
+    align-items: flex-end;
   }
 }
 
@@ -697,6 +767,29 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+.filter-group-year {
+  min-width: 170px;
+}
+
+.cabin-select {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 2rem 0.5rem 0.85rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.cabin-select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-secondary);
 }
 
 .filter-label {
@@ -746,152 +839,368 @@ a:hover {
   padding-top: 0.8rem;
 }
 
-/* Video Grid and Polaroids */
-.video-grid {
+/* ==========================================================================
+   3D Rustic Cedar DVD Shelf
+   ========================================================================== */
+.dvd-shelf-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.dvd-shelf-unit {
+  position: relative;
+  border-radius: var(--border-radius-md);
+  background: linear-gradient(180deg, rgba(62, 39, 35, 0.14) 0%, rgba(62, 39, 35, 0.05) 75%, rgba(62, 39, 35, 0.22) 100%);
+  border: 1px solid var(--border-color);
+  padding: 2rem 1.5rem 0 1.5rem;
+  box-shadow: inset 0 14px 28px rgba(45, 30, 20, 0.14);
+  overflow: visible;
+}
+
+[data-theme="dark"] .dvd-shelf-unit {
+  background: linear-gradient(180deg, rgba(8, 11, 9, 0.72) 0%, rgba(19, 25, 21, 0.45) 75%, rgba(6, 8, 7, 0.82) 100%);
+  box-shadow: inset 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+.dvd-shelf-row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 195px));
+  justify-content: center;
+  gap: 2.2rem 1.8rem;
+  padding: 0.5rem 0.5rem 1.25rem 0.5rem;
+  align-items: end;
 }
 
-@media (min-width: 600px) {
-  .video-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (min-width: 768px) {
+  .dvd-shelf-row {
+    justify-content: flex-start;
+    padding: 0.75rem 1.25rem 1.35rem 1.25rem;
   }
 }
 
-@media (min-width: 1024px) {
-  .video-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+/* Thick Cedar Wood Shelf Plank */
+.wood-shelf-plank {
+  position: relative;
+  height: 22px;
+  margin: 0 -1.5rem;
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 18px,
+      rgba(0, 0, 0, 0.05) 18px,
+      rgba(0, 0, 0, 0.05) 36px
+    ),
+    linear-gradient(180deg, #9d7452 0%, #7c5438 30%, #5a3a24 72%, #3e2718 100%);
+  border-top: 2px solid rgba(242, 215, 182, 0.45);
+  box-shadow:
+    0 12px 20px -4px rgba(34, 20, 12, 0.35),
+    0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* Polaroid styled cards */
-.video-card {
-  background: #ffffff; /* Polaroids are always white */
-  color: #2d312e; /* Black text on white polaroid */
-  border: 1px solid rgba(0,0,0,0.06);
-  padding: 12px 12px 24px 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.05);
+[data-theme="dark"] .wood-shelf-plank {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 18px,
+      rgba(0, 0, 0, 0.08) 18px,
+      rgba(0, 0, 0, 0.08) 36px
+    ),
+    linear-gradient(180deg, #5e422e 0%, #442e1f 35%, #2f1f14 75%, #1d120b 100%);
+  border-top-color: rgba(196, 152, 114, 0.28);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.65);
+}
+
+/* Interactive 3D DVD Case Button */
+.dvd-case-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
   cursor: pointer;
+  perspective: 1100px;
   position: relative;
-  transition: var(--transition-smooth);
-}
-
-/* Replicate slight rotation for rustic catalog look */
-.video-card:nth-child(3n+1) { transform: rotate(-0.5deg); }
-.video-card:nth-child(3n+2) { transform: rotate(0.8deg); }
-.video-card:nth-child(3n+3) { transform: rotate(-0.6deg); }
-
-/* Hover effects */
-.video-card:hover {
-  transform: scale(1.03) rotate(0deg) translateY(-5px) !important;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
-  z-index: 5;
-}
-
-/* Polaroid image viewport */
-.card-thumbnail-container {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  background: #171d19;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  outline: none;
 }
 
-/* SVG placeholder or video thumbnail */
-.card-thumbnail {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
+.dvd-case-btn:focus-visible .dvd-cover {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 4px;
 }
 
-.video-card:hover .card-thumbnail {
-  transform: scale(1.08);
-}
-
-/* Floating play overlay */
-.play-overlay {
+/* Resting shadow directly on the wood plank */
+.dvd-shelf-shadow {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(27, 61, 43, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition-smooth);
+  left: 6%;
+  right: 4%;
+  bottom: -10px;
+  height: 16px;
+  background: radial-gradient(ellipse at center, rgba(24, 14, 8, 0.55) 0%, rgba(24, 14, 8, 0) 74%);
+  transform: scaleX(0.95);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  pointer-events: none;
 }
 
-.play-button-icon {
-  background: rgba(255,255,255,0.9);
-  width: 54px;
-  height: 54px;
+/* 3D Case Container */
+@keyframes dvdShelfEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) rotateY(-46deg) rotateX(6deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(-22deg) rotateX(2deg);
+  }
+}
+
+.dvd-case {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 2.85;
+  transform-style: preserve-3d;
+  transform: rotateY(-22deg) rotateX(2deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dvd-case {
+    animation: dvdShelfEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--case-index, 0) * 70ms);
+  }
+}
+
+/* Shiny DVD Disc peeking out the right edge on hover */
+.dvd-disc {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 78%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
+  z-index: 1;
+  transform: translateY(-50%) translateX(0) translateZ(0px) rotate(0deg);
+  background:
+    radial-gradient(circle at center, #121613 0 13%, rgba(255, 255, 255, 0.85) 13% 21%, transparent 21%),
+    conic-gradient(
+      from 20deg,
+      #e2ece9,
+      #90e0ef,
+      #ffd166,
+      #f28482,
+      #a8dadc,
+      #f8edeb,
+      #b7e4c7,
+      #e2ece9
+    );
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  pointer-events: none;
+}
+
+/* 3D Colored DVD Spine */
+.dvd-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.38) 0%, rgba(255, 255, 255, 0.18) 38%, rgba(0, 0, 0, 0.28) 100%),
+    var(--case-accent, var(--color-pine));
+  transform-origin: left center;
+  transform: rotateY(-90deg) translateZ(0px);
+  border-radius: 3px 0 0 3px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  font-size: 1.3rem;
-  padding-left: 4px; /* Align arrow */
-  transition: var(--transition-smooth);
-  color: var(--accent-primary);
+  overflow: hidden;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.35);
 }
 
-.video-card:hover .play-button-icon {
-  transform: scale(1.15);
-  background: #ffffff;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
-}
-
-/* Child theme color block at the top corner of thumbnail */
-.card-child-label {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #ffffff;
-  padding: 0.2rem 0.6rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.card-year-label {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  background: rgba(0,0,0,0.65);
-  color: #ffffff;
-  font-size: 0.75rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  backdrop-filter: blur(4px);
-}
-
-/* Polaroid caption (written style) */
-.card-caption {
-  margin-top: 1rem;
-  text-align: center;
-}
-
-.card-caption h4 {
+.dvd-spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  color: #1a1a1a;
-  margin-bottom: 0.2rem;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: 0.06em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-height: 84%;
 }
 
-.card-age-tag {
+/* Front DVD Cover */
+.dvd-cover {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 8px 8px 3px;
+  overflow: hidden;
+  background: #1a211d;
+  border: 2px solid #121613;
+  box-shadow:
+    -2px 0 0 rgba(255, 255, 255, 0.14) inset,
+    8px 12px 22px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  transform: translateZ(2px);
+}
+
+/* Glossy Plastic Case Overlay (tracks subtle pointer sheen) */
+.dvd-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--sheen-angle, 115deg),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Top "DVD VIDEO" Header Band */
+.dvd-top-band {
+  background: #101311;
+  color: #f3f0e8;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--case-accent, var(--color-pine));
+  z-index: 2;
+}
+
+.dvd-year-pill {
+  background: var(--case-accent, var(--color-pine));
+  color: #ffffff;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+/* Cover Artwork Window */
+.dvd-cover-art {
+  position: relative;
+  flex: 1;
+  background: #1d2621;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dvd-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.dvd-cover-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Bottom Printed Sleeve Title Area */
+.dvd-cover-footer {
+  background: linear-gradient(180deg, rgba(16, 21, 18, 0.94) 0%, #0d120f 100%);
+  padding: 0.65rem 0.7rem 0.75rem 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 2;
+}
+
+.dvd-cover-person {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: var(--case-accent, var(--color-pine));
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.dvd-cover-title {
   font-family: var(--font-serif);
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f8f5ee;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 3D Pull-Out & Disc Peek Animation on Hover / Focus */
+@media (prefers-reduced-motion: no-preference) {
+  .dvd-case-btn:hover .dvd-case,
+  .dvd-case-btn:focus-visible .dvd-case {
+    transform:
+      translate3d(0, -18px, 44px)
+      rotateY(var(--tilt-y, 6deg))
+      rotateX(var(--tilt-x, 3deg))
+      scale(1.05);
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+  }
+
+  .dvd-case-btn:hover .dvd-disc,
+  .dvd-case-btn:focus-visible .dvd-disc {
+    opacity: 1;
+    transform: translateY(-50%) translateX(48%) translateZ(0px) rotate(160deg);
+  }
+
+  .dvd-case-btn:hover .dvd-cover-img,
+  .dvd-case-btn:focus-visible .dvd-cover-img {
+    transform: scale(1.07);
+  }
+
+  .dvd-case-btn:hover .dvd-shelf-shadow,
+  .dvd-case-btn:focus-visible .dvd-shelf-shadow {
+    transform: scaleX(1.18);
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dvd-case {
+    transform: none;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .dvd-case-btn:hover .dvd-cover,
+  .dvd-case-btn:focus-visible .dvd-cover {
+    box-shadow: 0 0 0 3px var(--case-accent, var(--color-pine)), 0 10px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .dvd-disc {
+    display: none;
+  }
 }
 
 /* Empty/No results state */
@@ -915,8 +1224,8 @@ a:hover {
   color: #ffffff;
   font-family: var(--font-sans);
   font-weight: 600;
-  padding: 0.6rem 1.5rem;
-  border-radius: 4px;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
   cursor: pointer;
   margin-top: 1.2rem;
   transition: var(--transition-fast);
@@ -926,121 +1235,399 @@ a:hover {
   background: var(--color-pine-light);
 }
 
-
-
 /* ==========================================================================
-   4. Premium Custom Video Player Modal Dialog
+   3. Dedicated Movie Product Page
    ========================================================================== */
-.cabin-modal {
-  border: none;
-  border-radius: var(--border-radius-lg);
-  background: var(--bg-tertiary);
+.product-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.back-shelf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   color: var(--text-primary);
-  box-shadow: var(--shadow-lg);
-  max-width: 900px;
-  width: 90%;
-  margin: auto;
-  overflow: hidden;
-  padding: 0;
-  position: fixed;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%) scale(0.9);
-  opacity: 0;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
-  z-index: 1000;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition-fast);
 }
 
-.cabin-modal[open] {
-  transform: translate(-50%, -50%) scale(1);
-  opacity: 1;
+.back-shelf-btn:hover {
+  border-color: var(--accent-primary);
+  background: var(--bg-tertiary);
+  color: var(--accent-primary);
 }
 
-/* Modal backdrop style */
-.cabin-modal::backdrop {
-  background: rgba(18, 22, 19, 0.8);
-  backdrop-filter: blur(8px);
+.product-breadcrumb {
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
-.modal-content {
-  position: relative;
+.movie-product-page {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .movie-product-page {
+    padding: 2.5rem;
+  }
+}
+
+.product-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .product-hero {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2.75rem;
+  }
+}
+
+.product-media-col {
   display: flex;
   flex-direction: column;
-  max-height: 90vh;
+  gap: 0.75rem;
 }
 
-.modal-close-btn {
-  position: absolute;
-  top: 1rem;
-  right: 1.2rem;
-  background: rgba(0, 0, 0, 0.4);
+.product-thumbnail-stage {
+  appearance: none;
   border: none;
-  color: #ffffff;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 1.5rem;
+  background: none;
+  padding: 0;
+  width: 100%;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition-fast);
-  z-index: 10;
+  perspective: 1000px;
+  display: block;
 }
 
-.modal-close-btn:hover {
-  background: rgba(0, 0, 0, 0.6);
-  transform: scale(1.1);
-}
-
-/* Video Player container */
-.modal-video-wrapper {
-  background: #000000;
+.thumbnail-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  background: #101512;
+  border: 3px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
 }
 
-.modal-video-wrapper video {
+@media (prefers-reduced-motion: no-preference) {
+  .product-thumbnail-stage:hover .thumbnail-frame,
+  .product-thumbnail-stage:focus-visible .thumbnail-frame {
+    transform: translateY(-6px) rotateX(var(--tilt-x, 3deg)) rotateY(var(--tilt-y, -3deg)) scale(1.02);
+    border-color: var(--accent-primary);
+  }
+}
+
+.product-thumbnail-stage:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 4px;
+  border-radius: var(--border-radius-md);
+}
+
+.product-thumbnail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-thumbnail-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.product-thumbnail-fallback svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* Video loading/error overlay */
-.video-error-overlay {
+.thumbnail-play-overlay {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(23, 29, 25, 0.95);
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 22, 18, 0.12) 0%, rgba(16, 22, 18, 0.62) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  transition: background 0.25s ease;
+}
+
+.product-thumbnail-stage:hover .thumbnail-play-overlay {
+  background: linear-gradient(180deg, rgba(16, 22, 18, 0.2) 0%, rgba(16, 22, 18, 0.72) 100%);
+}
+
+.cinema-play-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--accent-primary);
+  font-size: 1.9rem;
+  padding-left: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 2rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
 }
 
-.error-msg {
-  max-width: 450px;
+@media (prefers-reduced-motion: no-preference) {
+  .product-thumbnail-stage:hover .cinema-play-btn {
+    transform: scale(1.12);
+    background: #ffffff;
+  }
 }
 
-.error-icon {
-  font-size: 3rem;
-  display: block;
-  margin-bottom: 0.8rem;
-}
-
-.error-msg h5 {
-  font-size: 1.3rem;
+.cinema-play-label {
+  background: rgba(16, 22, 18, 0.82);
   color: #ffffff;
-  margin-bottom: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
 }
 
-.error-msg p {
-  font-size: 0.9rem;
+.thumbnail-hint {
+  font-size: 0.85rem;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.product-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-meta-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.product-people-badges {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.dvd-format-badge {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 12px;
+}
+
+.product-title {
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+  width: fit-content;
+}
+
+.product-title:focus {
+  outline: none;
+}
+
+.product-description {
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.watch-fullscreen-btn {
+  margin-top: 0;
+  background: var(--accent-primary);
+  font-size: 1rem;
+  padding: 0.8rem 1.6rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.watch-fullscreen-btn:hover {
+  background: var(--accent-primary);
+  filter: brightness(1.08);
+}
+
+.product-comments-section h3,
+.related-shelf-section h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.related-shelf-container {
+  margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   4. Full-Screen Cinema Video Player Modal Dialog
+   ========================================================================== */
+.fullscreen-player-dialog {
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  background: #070a08;
+  color: #ffffff;
+}
+
+.fullscreen-player-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.fullscreen-player-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.fullscreen-player-dialog::backdrop {
+  background: rgba(5, 7, 6, 0.96);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.fullscreen-player-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.fullscreen-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(180deg, rgba(16, 22, 18, 0.96) 0%, rgba(10, 14, 11, 0.9) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.fullscreen-player-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fullscreen-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.player-bar-link {
+  color: #d8e5dd;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.player-bar-link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+}
+
+.fullscreen-close-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.fullscreen-close-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.fullscreen-video-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fullscreen-media {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000000;
+}
+
+/* View Transition Smooth Morph & Reduced Motion */
+.dvd-cover.transition-source,
+.thumbnail-frame.transition-target {
+  view-transition-name: movie-poster;
+}
+
+::view-transition-old(movie-poster),
+::view-transition-new(movie-poster) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 .cabin-btn-outline {
@@ -1050,8 +1637,8 @@ a:hover {
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.85rem;
-  padding: 0.5rem 1.2rem;
-  border-radius: 4px;
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
   background: transparent;
   transition: var(--transition-fast);
 }
@@ -1062,25 +1649,11 @@ a:hover {
   text-decoration: none;
 }
 
-/* Details and Comments */
-.modal-details {
-  padding: 1.5rem;
-  overflow-y: auto;
-  flex: 1;
-}
-
-.modal-meta-row {
-  display: flex;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
-  flex-wrap: wrap;
-}
-
 .child-badge {
   font-size: 0.75rem;
   font-weight: 600;
   color: #ffffff;
-  padding: 0.2rem 0.6rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 12px;
   text-transform: uppercase;
 }
@@ -1091,25 +1664,14 @@ a:hover {
   color: var(--text-secondary);
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.2rem 0.6rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 12px;
-}
-
-.modal-details h3 {
-  font-size: 1.6rem;
-  margin-bottom: 0.5rem;
-}
-
-.modal-desc {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  margin-bottom: 1.5rem;
 }
 
 .modal-divider {
   border: none;
   border-top: 1px solid var(--border-color);
-  margin: 1.5rem 0;
+  margin: 1.75rem 0;
 }
 
 /* Guestbook comments list */
@@ -1260,6 +1822,9 @@ a:hover {
 .elsie-bg { background-color: var(--theme-elsie-primary) !important; }
 .alex-bg { background-color: var(--theme-alex-primary) !important; }
 .nate-bg { background-color: var(--theme-nate-primary) !important; }
+.family-bg { background-color: var(--theme-family-primary) !important; }
+.lovey-bg { background-color: var(--theme-lovey-primary) !important; }
+.wally-bg { background-color: var(--theme-wally-primary) !important; }
 
 .drew-text { color: var(--theme-drew-primary) !important; }
 .bryan-text { color: var(--theme-bryan-primary) !important; }
@@ -1267,3 +1832,6 @@ a:hover {
 .elsie-text { color: var(--theme-elsie-primary) !important; }
 .alex-text { color: var(--theme-alex-primary) !important; }
 .nate-text { color: var(--theme-nate-primary) !important; }
+.family-text { color: var(--theme-family-primary) !important; }
+.lovey-text { color: var(--theme-lovey-primary) !important; }
+.wally-text { color: var(--theme-wally-primary) !important; }

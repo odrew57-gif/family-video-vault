@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Olson Family Memory Cabin</title>
   <meta name="description"
-    content="A cozy digital cabin hosting Drew, Bryan, Reid, and Elsie's childhood birthday movies (Ages 1 to 12).">
+    content="A cozy digital DVD shelf hosting the Olson family home movies.">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
     rel="stylesheet">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 
   <!-- Theme prevention of FOUC -->
   <meta name="color-scheme" content="light dark">
@@ -37,24 +37,34 @@
   <!-- Header Bar -->
   <header class="cabin-header">
     <div class="header-container">
-      <div class="brand">
-        <span class="cabin-icon">🌲</span>
+      <a href="#archive" class="brand" id="brand-home-link" aria-label="The Olson Memory Cabin — Back to DVD Shelf">
+        <span class="cabin-icon" aria-hidden="true">
+          <svg class="lake-boat-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <!-- Warm sun glow over the lake -->
+            <circle cx="46" cy="18" r="7" fill="#f4d58d" opacity="0.95"/>
+            <!-- Distant pine shoreline -->
+            <path d="M4,38 L12,26 L18,34 L25,22 L33,35 L42,27 L52,38 Z" fill="#2c5c42" opacity="0.85"/>
+            <!-- Sailboat / wooden lake boat -->
+            <path d="M29,14 L29,37 L44,37 Z" fill="#fdfcf7"/>
+            <path d="M27,19 L17,36 L27,36 Z" fill="#ebdcb9"/>
+            <path d="M13,38 L50,38 L44,46 L19,46 Z" fill="#8d5524" stroke="#3e2723" stroke-width="1.5"/>
+            <!-- Lake water ripples -->
+            <path d="M6,49 Q16,45 26,49 T46,49 T58,49" fill="none" stroke="#8ecae6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M10,55 Q20,52 32,55 T54,55" fill="none" stroke="#52b1ec" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          </svg>
+        </span>
         <div>
           <h1>The Olson Memory Cabin</h1>
           <p class="tagline">Our Family Video Archive</p>
         </div>
-      </div>
+      </a>
 
-      <!-- Theme Switch & Navigation Tabs -->
+      <!-- Theme Switch & Navigation -->
       <div class="header-controls">
         <nav class="cabin-tabs" aria-label="Main Navigation">
-          <button class="tab-btn active" id="tab-dashboard" data-tab="dashboard">
-            <span class="tab-icon">🛖</span><span class="tab-text"> Dashboard</span>
+          <button class="tab-btn active" id="tab-archive" data-tab="archive">
+            <span class="tab-icon">📀</span><span class="tab-text"> DVD Shelf</span>
           </button>
-          <button class="tab-btn" id="tab-archive" data-tab="archive">
-            <span class="tab-icon">🎞️</span><span class="tab-text"> Video List</span>
-          </button>
-
         </nav>
 
         <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark mode">
@@ -67,201 +77,157 @@
   <!-- Main Content Container -->
   <main class="cabin-main">
 
-    <!-- 1. DASHBOARD VIEW -->
-    <section id="view-dashboard" class="tab-view active">
-      <div class="dashboard-hero">
-        <div class="hero-content">
-          <h2>Welcome to the Memory Cabin</h2>
-          <p>
-            Sit back, pour a cup of hot coffee, and travel back in time. Here you'll find the birthday movies
-            documenting <strong>Bryan, Drew, Reid, Elsie, Alex and Nate</strong> growing up through the years.
-          </p>
-          <div class="campfire-container">
-            <div class="fireplace-logs">🪵🪵</div>
-            <div class="fireplace-flame">🔥</div>
-          </div>
-        </div>
+    <!-- 1. DIGITAL DVD SHELF VIEW -->
+    <section id="view-archive" class="tab-view active">
+      <div class="shelf-header-banner">
+        <h2 id="shelf-heading" tabindex="-1">📀 The Cabin DVD Shelf</h2>
+        <p>Browse our family home movies just like pulling a DVD off the cabin shelf. Filter by person or year, then pick a case to open its movie page.</p>
       </div>
-
-      <!-- Child Quick Select Profiles -->
-      <h3 class="section-title">View Movies by Person</h3>
-      <div class="children-profile-grid">
-        <div class="profile-card" data-child="drew" style="--profile-accent: var(--theme-drew-primary);">
-          <div class="avatar-frame">
-            <div class="avatar-icon">🌲</div>
-          </div>
-          <h4>Drew</h4>
-          <p class="accent-text">The Fishing Master</p>
-          <button class="explore-btn">See Drew's Movies</button>
-        </div>
-
-        <div class="profile-card" data-child="bryan" style="--profile-accent: var(--theme-bryan-primary);">
-          <div class="avatar-frame">
-            <div class="avatar-icon">🍁</div>
-          </div>
-          <h4>Bryan</h4>
-          <p class="accent-text">The Gaming Wizard</p>
-          <button class="explore-btn">See Bryan's Movies</button>
-        </div>
-
-        <div class="profile-card" data-child="reid" style="--profile-accent: var(--theme-reid-primary);">
-          <div class="avatar-frame">
-            <div class="avatar-icon">⛵</div>
-          </div>
-          <h4>Reid</h4>
-          <p class="accent-text">The Outdoorsman</p>
-          <button class="explore-btn">See Reid's Movies</button>
-        </div>
-
-        <div class="profile-card" data-child="elsie" style="--profile-accent: var(--theme-elsie-primary);">
-          <div class="avatar-frame">
-            <div class="avatar-icon">🍓</div>
-          </div>
-          <h4>Elsie</h4>
-          <p class="accent-text">The Boss</p>
-          <button class="explore-btn">See Elsie's Movies</button>
-        </div>
-
-        <div class="profile-card" data-child="alex" style="--profile-accent: var(--theme-alex-primary);">
-          <div class="avatar-frame">
-            <div class="avatar-icon">🐿️</div>
-          </div>
-          <h4>Alex</h4>
-          <p class="accent-text">The Campfire Guitarist</p>
-          <button class="explore-btn">See Alex's Movies</button>
-        </div>
-
-        <div class="profile-card" data-child="nate" style="--profile-accent: var(--theme-nate-primary);">
-          <div class="avatar-frame">
-            <div class="avatar-icon">🥾</div>
-          </div>
-          <h4>Nate</h4>
-          <p class="accent-text">The Canoe Captain</p>
-          <button class="explore-btn">See Nate's Movies</button>
-        </div>
-      </div>
-
-      <!-- Cozy Cabin Info Section -->
-      <div class="cabin-info-box">
-        <div class="info-icon font-decorative">🛶</div>
-        <div class="info-body">
-          <h4>How Movies Get Added To This Site</h4>
-          <p>
-            Drew is copying movie files from the original DVD's, and storing them in a drive that can be shared on this
-            site. If you have a movie you want uploaded here, let Drew know! For step-by-step instructions, see the <a
-              href="README.md" target="_blank">README file</a>.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ARCHIVE VIEW -->
-    <section id="view-archive" class="tab-view">
 
       <!-- Filter Toolbar -->
       <div class="filter-toolbar">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="search-input" placeholder="Search by year, milestone, description..."
+          <input type="text" id="search-input" placeholder="Search by title, person, year, or memory..."
             aria-label="Search movies">
           <button id="clear-search" class="clear-btn" aria-label="Clear search" hidden>×</button>
         </div>
 
         <div class="filters-row">
-          <!-- Child Select Filter -->
+          <!-- Person Filter (Dynamically populated in app.js) -->
           <div class="filter-group">
-            <label class="filter-label">Family Member:</label>
+            <label class="filter-label">Person:</label>
             <div class="filter-buttons" id="child-filters">
               <button class="filter-btn active" data-filter="all">All</button>
-              <button class="filter-btn" data-filter="drew">Drew</button>
-              <button class="filter-btn" data-filter="bryan">Bryan</button>
-              <button class="filter-btn" data-filter="reid">Reid</button>
-              <button class="filter-btn" data-filter="elsie">Elsie</button>
-              <button class="filter-btn" data-filter="alex">Alex</button>
-              <button class="filter-btn" data-filter="nate">Nate</button>
             </div>
+          </div>
+
+          <!-- Year Filter (Dynamically populated in app.js) -->
+          <div class="filter-group filter-group-year">
+            <label class="filter-label" for="year-filter">Year:</label>
+            <select id="year-filter" class="cabin-select" aria-label="Filter movies by year">
+              <option value="all">All Years</option>
+            </select>
           </div>
         </div>
 
         <!-- Active Filter Badge Row -->
         <div class="active-filters-summary" id="active-filters-summary">
-          Showing all 48 movies
+          Loading DVD shelf...
         </div>
       </div>
 
-      <!-- Video Grid -->
-      <div class="video-grid" id="video-grid">
-        <!-- Cards dynamically generated in app.js -->
+      <!-- 3D Wooden DVD Shelf Container -->
+      <div class="dvd-shelf-container" id="dvd-shelf-container">
+        <!-- Wooden shelves & 3D DVD cases dynamically generated in app.js -->
       </div>
 
       <!-- Empty State -->
       <div class="empty-state" id="empty-state" hidden>
         <span class="empty-icon">🦌</span>
-        <h4>No memories found</h4>
+        <h4>No DVDs found on this shelf</h4>
         <p>Try clearing your filters or adjusting your search term.</p>
         <button id="reset-filters-btn" class="cabin-btn-primary">Reset Filters</button>
       </div>
     </section>
 
-
-
-  </main>
-
-  <!-- Video Details & Player Modal Dialog -->
-  <dialog id="video-modal" class="cabin-modal" aria-labelledby="modal-title">
-    <div class="modal-content">
-      <!-- Modal Close Button -->
-      <button class="modal-close-btn" id="modal-close" aria-label="Close details">×</button>
-
-      <!-- Video Container -->
-      <div class="modal-video-wrapper">
-        <video id="modal-video" controls playsinline preload="metadata">
-          <source src="" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <!-- Overlay if there's no actual video URL or google drive error -->
-        <div class="video-error-overlay" id="video-error" hidden>
-          <div class="error-msg">
-            <span class="error-icon">🎥</span>
-            <h5>Google Drive Video Preview</h5>
-            <p id="video-error-text">This is a placeholder video. Set your own Google Drive link in app.js to stream the
-              home video.</p>
-            <a href="#" id="video-direct-link" target="_blank" class="cabin-btn-outline">Open in Google Drive ↗</a>
-          </div>
-        </div>
+    <!-- 3. DEDICATED MOVIE PRODUCT PAGE VIEW -->
+    <section id="view-movie" class="tab-view" aria-labelledby="product-title">
+      <div class="product-nav-bar">
+        <button type="button" id="back-to-shelf-btn" class="back-shelf-btn">
+          <span>←</span> Back to DVD Shelf
+        </button>
+        <div class="product-breadcrumb" id="product-breadcrumb">DVD Shelf / Movie</div>
       </div>
 
-      <!-- Video Details Details -->
-      <div class="modal-details">
-        <div class="modal-meta-row">
-          <span id="modal-child-badge" class="child-badge">Drew</span>
-          <span id="modal-age-badge" class="age-badge">Age 5</span>
-          <span id="modal-year-badge" class="year-badge">Year 2016</span>
-        </div>
+      <article class="movie-product-page" id="movie-product-page">
+        <div class="product-hero">
+          <!-- Clickable Thumbnail Stage (Opens Full-Screen Player) -->
+          <div class="product-media-col">
+            <button type="button" id="product-thumbnail-trigger" class="product-thumbnail-stage"
+              aria-label="Watch movie in full screen">
+              <div class="thumbnail-frame" id="product-thumbnail-frame">
+                <img id="product-thumbnail-img" src="" alt="" class="product-thumbnail-img" hidden>
+                <div id="product-thumbnail-fallback" class="product-thumbnail-fallback"></div>
+                <div class="thumbnail-play-overlay">
+                  <div class="cinema-play-btn" aria-hidden="true">▶</div>
+                  <span class="cinema-play-label">Click to Watch Full Screen</span>
+                </div>
+              </div>
+            </button>
+            <p class="thumbnail-hint">🎬 Click the thumbnail above to launch the full-screen theater player</p>
+          </div>
 
-        <h3 id="modal-title">Birthday Movie</h3>
-        <p id="modal-description" class="modal-desc">Happy memories go here.</p>
+          <!-- Movie Title, Metadata & Description -->
+          <div class="product-info-col">
+            <div class="product-meta-row">
+              <div id="product-people-badges" class="product-people-badges"></div>
+              <span id="product-year-badge" class="year-badge">2016</span>
+              <span class="dvd-format-badge">📀 Home DVD Archive</span>
+            </div>
+
+            <h2 id="product-title" class="product-title" tabindex="-1">Movie Title</h2>
+            <p id="product-description" class="product-description">Movie description goes here.</p>
+
+            <div class="product-actions">
+              <button type="button" id="product-watch-btn" class="cabin-btn-primary watch-fullscreen-btn">
+                ▶ Watch Full Screen
+              </button>
+            </div>
+          </div>
+        </div>
 
         <hr class="modal-divider">
 
-        <!-- Interactive Comments & Journal Section (Saved in localStorage) -->
-        <div class="modal-comments-section">
-          <h4>🌲 Family Guestbook & Comments</h4>
-          <p class="comments-intro">Leave a memory or comment! Your notes are saved locally to this device.</p>
+        <!-- Interactive Family Guestbook & Comments (Saved in localStorage) -->
+        <div class="product-comments-section">
+          <h3>🌲 Family Guestbook & Memories</h3>
+          <p class="comments-intro">Leave a memory or note about this movie! Your notes are saved locally on this device.</p>
 
-          <div class="comments-list" id="modal-comments-list">
+          <div class="comments-list" id="product-comments-list">
             <!-- Comments will be rendered here dynamically -->
           </div>
 
           <form id="comment-form" class="comment-input-form">
             <input type="text" id="comment-author" placeholder="Your Name" required aria-label="Your Name">
             <div class="comment-text-row">
-              <input type="text" id="comment-text" placeholder="Write a memory..." required
+              <input type="text" id="comment-text" placeholder="Write a memory about this movie..." required
                 aria-label="Comment content">
               <button type="submit" class="comment-submit-btn">Post</button>
             </div>
           </form>
         </div>
+
+        <!-- Related DVDs on the Shelf (Shown when multiple movies exist) -->
+        <div class="related-shelf-section" id="related-shelf-section" hidden>
+          <hr class="modal-divider">
+          <h3 id="related-shelf-heading">📀 More on the Shelf</h3>
+          <div class="related-shelf-container" id="related-shelf-container"></div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Full-Screen Cinema Video Player Modal Dialog -->
+  <dialog id="fullscreen-player-modal" class="fullscreen-player-dialog" aria-labelledby="fullscreen-player-title">
+    <div class="fullscreen-player-shell">
+      <div class="fullscreen-player-bar">
+        <h1 id="fullscreen-player-title" class="fullscreen-player-title">Now Playing</h1>
+        <div class="fullscreen-player-controls">
+          <button type="button" id="fullscreen-close-btn" class="fullscreen-close-btn" aria-label="Exit full screen player" autofocus>
+            ✕ Exit Full Screen
+          </button>
+        </div>
+      </div>
+
+      <div class="fullscreen-video-stage" id="fullscreen-video-stage">
+        <iframe id="fullscreen-iframe" class="fullscreen-media" src="" title="Home movie player"
+          allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+        <video id="fullscreen-video" class="fullscreen-media" controls playsinline preload="metadata" hidden>
+          <source src="" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
       </div>
     </div>
   </dialog>
@@ -271,14 +237,13 @@
     <div class="footer-content">
       <p>© 2026 The Olson Family Archives. Made with 🌲 in Minnesota.</p>
       <p class="footer-links">
-        <a href="#view-dashboard" data-link="dashboard">Cabin Board</a> •
-        <a href="#view-archive" data-link="archive">Video Archive</a>
+        <a href="#archive" data-link="archive">📀 Back to Top of DVD Shelf</a>
       </p>
     </div>
   </footer>
 
   <!-- Main JavaScript File -->
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 
 </html>

@@ -55,27 +55,33 @@ GitHub has a storage limit of 1GB per repository and a file limit of 50MB. Becau
 The copied link will look like this:
 `https://drive.google.com/file/d/1A2B3C4D5E6F7G8H9I0J/view?usp=sharing`
 
-### Step B: Paste the Link into `app.js`
+### Step B: Add a Movie Product Page in `app.js`
 1. Open the [app.js](file:///Users/drewolson/.gemini/antigravity-ide/scratch/family-video-vault/app.js) file.
-2. Find the database section (where `movieData` is defined, or edit the generated list).
-3. Find the child and age entry you want to update (e.g., Drew's Age 5 Birthday).
-4. Replace the placeholder video link with your copied Google Drive link:
+2. Locate the `rawMovieEntries` array near the top of the file.
+3. Add a new movie entry with its Google Drive link:
    ```javascript
-   // Example entry in app.js:
-   videoUrl: "https://drive.google.com/file/d/1A2B3C4D5E6F7G8H9I0J/view?usp=sharing"
+   {
+     id: "summer-cabin-2016",
+     title: "Summer at the Cabin 2016",
+     person: "drew", // drew, bryan, reid, elsie, alex, nate, or family
+     year: 2016,
+     description: "Fishing off the dock, campfire s'mores, and birthday cake.",
+     videoUrl: "https://drive.google.com/file/d/1A2B3C4D5E6F7G8H9I0J/view?usp=sharing",
+     thumbnailUrl: "" // Optional: leave blank to auto-load from Google Drive, or paste a custom image URL/path
+   }
    ```
-5. Save the file, commit your changes, and push to GitHub:
+4. Save the file, commit your changes, and push to GitHub:
    ```bash
    git add app.js
-   git commit -m "Add Drew's 5th birthday video link"
+   git commit -m "Add Summer at the Cabin 2016 home movie"
    git push origin main
    ```
    The site will update automatically in a couple of minutes!
 
-### How the Player Works
-The website contains a built-in Google Drive link converter. When a user clicks a video card, the code automatically extracts the unique `fileID` from your sharing link and converts it into a direct stream URL:
-`https://docs.google.com/uc?export=download&id=1A2B3C4D5E6F7G8H9I0J`
-This allows the video to play smoothly inside our custom styled player instead of opening a new Google Drive tab.
+### How the DVD Shelf & Full-Screen Player Work
+- **3D Digital DVD Shelf**: Every entry in `rawMovieEntries` appears as a 3D DVD case on the cabin's cedar shelves, searchable and filterable by **Person** and **Year**.
+- **Dedicated Product Pages**: Clicking a DVD case opens its own page (`#movie/<id>`) featuring its title, description, thumbnail image, and family guestbook.
+- **Full-Screen Google Drive Playback**: The app automatically extracts the `fileID` from your Google Drive sharing link to load the video's preview thumbnail (`https://drive.google.com/thumbnail?id=<fileID>&sz=w1000`) and streams the video inside a full-screen theater player (`https://drive.google.com/file/d/<fileID>/preview`) when you click the thumbnail.
 
 ---
 
