@@ -140,7 +140,7 @@ const rawMovieEntries = [
     id: "bryans-first-movie",
     title: "Bryan's First Movie",
     people: ["bryan"],
-    years: [],
+    years: [1992, 1993],
     description: "The boy who started it all. A lover of cats, grandma, and of course, the coolest video games!",
     videoUrl: "https://drive.google.com/file/d/1zPP4NnbYUSagfpjgIHTKk5tCH4AqH2n6/view?usp=sharing",
     thumbnailUrl: ""
@@ -149,7 +149,7 @@ const rawMovieEntries = [
     id: "bryans-tenth-movie",
     title: "Bryan's Tenth Movie",
     people: ["bryan", "drew", "reid"],
-    years: [],
+    years: [2001, 2002],
     description: "A Karate master, a rocket scientist, and a real thrill-seeker!",
     videoUrl: "https://drive.google.com/file/d/1v_sm6YvRwAR8c6SIt9jtK15SY149GrVn/view?usp=sharing",
     thumbnailUrl: ""
@@ -158,7 +158,7 @@ const rawMovieEntries = [
     id: "bryan-back-to-the-future",
     title: "Bryan: Back To The Future",
     people: ["bryan"],
-    years: [],
+    years: [1992, 1993, 1994],
     description: "This one is truly special. It goes back to the beginning!",
     videoUrl: "https://drive.google.com/file/d/1UAct262MH8XJ157iONithKLoEg4UkJ3y/view?usp=sharing",
     thumbnailUrl: ""
