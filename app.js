@@ -524,6 +524,14 @@ function initEventListeners() {
 
   DOM.fullscreenModal.addEventListener("close", teardownFullscreenPlayer);
 
+  // Re-chunk DVD shelves cleanly when crossing mobile/desktop breakpoint (2 vs 4 per shelf)
+  window.matchMedia("(max-width: 767px)").addEventListener("change", () => {
+    renderDvdShelf();
+    if (state.currentTab === "movie" && state.activeMovie) {
+      renderRelatedShelf(state.activeMovie);
+    }
+  });
+
   // Guestbook Comment Form
   DOM.commentForm.addEventListener("submit", handleCommentSubmit);
 }
@@ -842,7 +850,11 @@ function bindDvdCaseClicks(container) {
   });
 }
 
-function renderShelfUnitsInto(container, movies, itemsPerShelf = 4) {
+function getItemsPerShelf() {
+  return window.matchMedia("(max-width: 767px)").matches ? 2 : 4;
+}
+
+function renderShelfUnitsInto(container, movies, itemsPerShelf = getItemsPerShelf()) {
   container.innerHTML = "";
 
   for (let i = 0; i < movies.length; i += itemsPerShelf) {
@@ -899,7 +911,7 @@ function renderDvdShelf() {
 
   DOM.dvdShelfContainer.hidden = false;
   DOM.emptyState.hidden = true;
-  renderShelfUnitsInto(DOM.dvdShelfContainer, filtered, 4);
+  renderShelfUnitsInto(DOM.dvdShelfContainer, filtered, getItemsPerShelf());
 }
 
 // ==========================================================================
@@ -990,7 +1002,7 @@ function renderRelatedShelf(currentMovie) {
 
   DOM.relatedShelfSection.hidden = false;
   DOM.relatedShelfHeading.textContent = "📀 More DVDs on the Shelf";
-  renderShelfUnitsInto(DOM.relatedShelfContainer, sortedOthers, 4);
+  renderShelfUnitsInto(DOM.relatedShelfContainer, sortedOthers, getItemsPerShelf());
 }
 
 // ==========================================================================
