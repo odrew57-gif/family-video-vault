@@ -44,7 +44,7 @@ const rawMovieEntries = [
     years: [2002, 2003],
     description: "A Stray Cat's Strut, he's a lady's cat! Fun moments, scary snakes, and family pictures worth remembering.",
     videoUrl: "https://drive.google.com/file/d/1okWKl2gyY4vez-Bi2DMDLabqYx7HBRSJ/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1gvOllAB_vfSLl6_vgl7ZPI_d4oDHLYsl/view?usp=sharing"
   },
   {
     id: "drews-fourth-movie",
@@ -53,7 +53,7 @@ const rawMovieEntries = [
     years: [2003, 2004],
     description: "Tractors, Race Cars, and a true Scooby-Doo professional.",
     videoUrl: "https://drive.google.com/file/d/1f8M_gU1WwlVT9MhrRfjVGiGVZjww73Hr/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1oQvvbQ4ORoUrq5iA21kr7gsIKfIg8YG9/view?usp=sharing"
   },
   {
     id: "drews-sixth-movie",
@@ -62,7 +62,7 @@ const rawMovieEntries = [
     years: [2005, 2006],
     description: "Your world changes when you're given the coolest younger brother who's ever lived. It makes you feel like a real superhero.",
     videoUrl: "https://drive.google.com/file/d/1h2CfiVmGguj3q-gBSy8u8pBYlr1VoAhT/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1RqZPCdG_cD-9i2p6Xv3xrl-LzgcgjR4H/view?usp=sharing"
   },
   {
     id: "drews-seventh-movie",
@@ -71,7 +71,7 @@ const rawMovieEntries = [
     years: [2006, 2007],
     description: "Water gun wars, great books, a whole new level of brothers' fun, and public school embarrassment at its finest.",
     videoUrl: "https://drive.google.com/file/d/1qi4CeO9Ug_c4m35XQiQUKMVukttX17Ne/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1XUZJCEJQyKMzF5i90FfyvZO1sL_xX2wZ/view?usp=sharing"
   },
   {
     id: "drews-seventh-birthday-movie",
@@ -80,7 +80,7 @@ const rawMovieEntries = [
     years: [2006, 2007],
     description: "The guitar shredder saga begins.. With a Tae Kwon Do twist! And one special surprise... Elsie!",
     videoUrl: "https://drive.google.com/file/d/1XzGv-BeVMDfuVoGZXJweR1PSESLGgGo4/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1pj_3EZN5bj31KYR8o1T6fgDxRYixWi7E/view?usp=sharing"
   },
   {
     id: "drews-eleventh-movie",
@@ -89,7 +89,7 @@ const rawMovieEntries = [
     years: [2009, 2010, 2011],
     description: "It's official, they're a band! Rocking moments, Maple Syrup magic, Winter Wonderland with Grandma, and Baseball memories.",
     videoUrl: "https://drive.google.com/file/d/1aGmfdkR1sTmsY1QerctD-ckJ-9jXCg4J/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1IbTleh7dIAoCUZAkh8poxWQ8hFswJsMU/view?usp=sharing"
   },
   {
     id: "reids-first-movie",
@@ -98,7 +98,7 @@ const rawMovieEntries = [
     years: [2003, 2004],
     description: "The Man, The Myth, The... Ice Cream Cone! A curious, happy baby boy.",
     videoUrl: "https://drive.google.com/file/d/1sHFLYCcT8CFLN2vrdogPkbQSByzZeBHC/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1IBVuFINCV7RVvkkUwppGglsaA389NysR/view?usp=sharing"
   },
   {
     id: "reids-second-movie",
