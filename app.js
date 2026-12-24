@@ -35,7 +35,7 @@ const rawMovieEntries = [
     years: [1999, 2000],
     description: "Drew's First Birthday, filled with exciting firsts, silly faces, and one happy baby.",
     videoUrl: "https://drive.google.com/file/d/1c0fLYxoPmJQqN1AJ4Rsq4y8MKfvY_26m/view?usp=sharing",
-    thumbnailUrl: ""
+    thumbnailUrl: "https://drive.google.com/file/d/1xHKxtlWB8ZJyxNNiGSlr0SlsCDS78qm_/view?usp=sharing"
   },
   {
     id: "drews-third-movie",
