@@ -1034,14 +1034,11 @@ function openFullscreenPlayer(movie) {
     DOM.fullscreenModal.showModal();
   }
 
-  // Attempt native browser Fullscreen API & landscape lock (supported on Android/desktop; iOS falls back cleanly)
+  // Attempt native browser Fullscreen API for true edge-to-edge theater mode
   if (DOM.fullscreenModal.requestFullscreen && !document.fullscreenElement) {
     DOM.fullscreenModal.requestFullscreen().catch(() => {
-      // Graceful fallback: the 100vw x 100dvh modal dialog fills the browser window
+      // Graceful fallback: the 100vw x 100vh modal dialog still fills the entire browser window
     });
-  }
-  if (window.matchMedia("(max-width: 767px)").matches && screen.orientation?.lock) {
-    screen.orientation.lock("landscape").catch(() => {});
   }
 }
 
@@ -1052,10 +1049,6 @@ function teardownFullscreenPlayer() {
   DOM.fullscreenVideo.pause();
   DOM.fullscreenVideo.removeAttribute("src");
   DOM.fullscreenVideo.hidden = true;
-
-  if (screen.orientation?.unlock) {
-    try { screen.orientation.unlock(); } catch (_) {}
-  }
 
   if (document.fullscreenElement) {
     document.exitFullscreen().catch(() => {});

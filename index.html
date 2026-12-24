@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Olson Family Memory Cabin</title>
   <meta name="description"
     content="A cozy digital DVD shelf hosting the Olson family home movies.">
@@ -16,7 +16,7 @@
     rel="stylesheet">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 
   <!-- Theme prevention of FOUC -->
   <meta name="color-scheme" content="light dark">
@@ -250,15 +250,12 @@
       </div>
 
       <div class="fullscreen-video-stage" id="fullscreen-video-stage">
-        <div class="fullscreen-video-box">
-          <iframe id="fullscreen-iframe" class="fullscreen-media" src="" title="Home movie player"
-            allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
-          <video id="fullscreen-video" class="fullscreen-media" controls playsinline preload="metadata" hidden>
-            <source src="" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </div>
-        <p class="mobile-rotate-hint" aria-hidden="true">📱 Rotate your phone sideways for full-screen landscape</p>
+        <iframe id="fullscreen-iframe" class="fullscreen-media" src="" title="Home movie player"
+          allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+        <video id="fullscreen-video" class="fullscreen-media" controls playsinline preload="metadata" hidden>
+          <source src="" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
       </div>
     </div>
   </dialog>
@@ -275,7 +272,7 @@
   </footer>
 
   <!-- Main JavaScript File -->
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 
 </html>
